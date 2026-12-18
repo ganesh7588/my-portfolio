@@ -59,4 +59,4 @@ Images live in `src/assets/img/`. See **CONTENT-TODO.md** for items to confirm b
 
 ## Deploying
 
-`.github/workflows/pages.yml` builds and deploys `dist/` to GitHub Pages on every push to `master`. Enable it under *Settings → Pages → Source: GitHub Actions*. The site uses relative links, so it works at a custom domain or under `/<repo>/`.
+Vercel deploys the site: every push to `master` goes to production, and every pull request gets a preview. `vercel.json` sets the build command and the `dist/` output folder. `.github/workflows/check.yml` runs `npm run check` on every push and pull request.
