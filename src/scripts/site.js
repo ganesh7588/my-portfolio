@@ -806,4 +806,130 @@
     window.addEventListener("resize", onScroll);
     update();
   });
+
+  // Brief → clarity belt: situation cards drift right through a scanner line.
+  // Left of the line a card shows its raw brief; at the line it condenses out of
+  // red pixel dust into the finished card. Hover slows it, drag scrubs it.
+  (function () {
+    var wrap = document.querySelector("[data-belt]");
+    if (!wrap || !window.CanvasRenderingContext2D) return;
+    var belt = wrap.querySelector(".belt");
+    var items = [].slice.call(wrap.querySelectorAll(".belt-item"));
+    var codes = [].slice.call(wrap.querySelectorAll(".belt-code"));
+    var scan = wrap.querySelector(".belt-scan");
+    var cv = wrap.querySelector(".belt-fx"), cx = cv.getContext("2d");
+    var nEl = wrap.querySelector("[data-belt-n]"), pEl = wrap.querySelector("[data-belt-p]");
+    var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var N = items.length, half = N / 2;
+    wrap.classList.add("is-live");
+    var W, cw, ch, gap, span, period, Lx, top, dpr, off, vel = 0, hover = 0, hovering = false, dragging = false, moved = 0, lastX = 0, lastT = 0, visible = true;
+    var PAL = ["#8f0e15", "#b3121a", "#d71921", "#ff2a2f", "#ff7a7e", "#ffd0d2", "#ffffff"];
+    var hash = function (a, b, c) { var h = (a * 374761393 + b * 668265263 + c * 2147483647) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+    var measure = function () {
+      var r = belt.getBoundingClientRect();
+      W = r.width; cw = items[0].offsetWidth; ch = items[0].offsetHeight; top = items[0].offsetTop;
+      gap = parseFloat(getComputedStyle(wrap.querySelector(".belt-cards")).columnGap) || 48;
+      span = cw + gap; period = span * N;
+      Lx = scan.getBoundingClientRect().left - r.left;
+      dpr = Math.min(2, devicePixelRatio || 1);
+      cv.width = Math.round(W * dpr); cv.height = Math.round(r.height * dpr);
+      if (off == null) off = Lx - 0.38 * cw - span;
+    };
+    var auto = function () { return reduce ? 0 : Math.min(140, innerWidth * .06); };
+    var mod = function (a, n) { return ((a % n) + n) % n; };
+    var current = -1, shown = 0, sparks = [];
+    var frame = function (t, dt) {
+      if (!dragging) {
+        hover += ((hovering ? 1 : 0) - hover) * Math.min(1, dt * 4);
+        var target = auto() * (1 - .7 * hover);
+        vel += (target - vel) * (1 - Math.exp(-2.2 * dt));
+        off += vel * dt;
+      }
+      cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cx.clearRect(0, 0, W, cv.height / dpr);
+      var crossing = -1, prog = 0;
+      for (var i = 0; i < N; i++) {
+        var x = mod(off + i * span + span, period) - span;
+        var cut = Math.max(0, Math.min(cw, Lx - x));
+        var it = items[i], cd = codes[i];
+        it.style.transform = cd.style.transform = "translate3d(" + x.toFixed(1) + "px,0,0)";
+        it.style.clipPath = cut > 0 ? "inset(0 0 0 " + cut.toFixed(1) + "px)" : "";
+        var m = cut > 0 ? "linear-gradient(90deg, transparent " + cut.toFixed(1) + "px, #000 " + (cut + 26).toFixed(1) + "px)" : "";
+        it.style.webkitMaskImage = it.style.maskImage = m;
+        cd.style.visibility = cut > 0 ? "visible" : "hidden";
+        cd.style.clipPath = "inset(0 " + (cw - cut).toFixed(1) + "px 0 0)";
+        if (cut > 0 && cut < cw) { crossing = i % half; prog = 1 - cut / cw; drawFx(i, x, cut, t); }
+      }
+      if (crossing > -1) {
+        if (crossing !== current) { current = crossing; shown = prog * 100; nEl.textContent = String(crossing + 1).padStart(2, "0"); }
+        shown += (prog * 100 - shown) * Math.min(1, dt * 14);
+        pEl.textContent = Math.round(shown) + "% clear";
+      }
+      // sparks
+      for (var k = sparks.length - 1; k >= 0; k--) {
+        var s = sparks[k]; s.l -= dt; if (s.l <= 0) { sparks.splice(k, 1); continue; }
+        s.x += s.vx * dt; s.y += s.vy * dt;
+        cx.globalAlpha = Math.min(1, s.l * 2.2); cx.fillStyle = s.c; cx.fillRect(s.x, s.y, s.s, s.s);
+      }
+      cx.globalAlpha = 1;
+    };
+    var drawFx = function (i, x, cut, t) {
+      if (x + cw <= Lx) return;
+      var w = Math.min(150, x + cw - Lx);
+      var g = cx.createLinearGradient(Lx, 0, Lx + 150, 0);
+      g.addColorStop(0, "rgba(215,25,33,.32)"); g.addColorStop(1, "rgba(215,25,33,0)");
+      cx.fillStyle = g; cx.fillRect(Lx, top, w, ch);
+      var R = .3 * cw, cell = 3, rows = Math.ceil(ch / cell), g0 = Math.floor(cut / cell), g1 = Math.ceil(Math.min(cw, cut + R) / cell);
+      var tw = reduce ? 0 : Math.floor(t * 9);
+      for (var gx = g0; gx < g1; gx++) {
+        var sx = x + gx * cell, d = sx - Lx; if (d < 0) continue;
+        var p = Math.pow(1 - d / R, 1.7); if (p <= 0) continue;
+        for (var row = -5; row < rows + 5; row++) {
+          var inside = row >= 0 && row < rows;
+          var lim = inside ? p * .92 : p * .16 * (1 - (row < 0 ? -row : row - rows) / 5);
+          if (hash(gx, row, i) >= lim) continue;
+          if (!reduce && hash(gx, row, tw + 97) < .22) continue;
+          var h2 = hash(row, gx, i + 31);
+          var c = d < 10 ? PAL[4 + Math.floor(h2 * 3)] : PAL[Math.floor(h2 * h2 * 7)];
+          var sz = 1.1 + h2 * 1.7, jx = reduce ? 0 : (hash(gx, row, tw) - .5) * 1.6, jy = reduce ? 0 : (hash(row, gx, tw) - .5) * 1.6;
+          cx.fillStyle = c; cx.fillRect(sx + jx, top + row * cell + jy, sz, sz);
+        }
+      }
+      if (!reduce) for (var n = 0; n < 3; n++) if (Math.random() < .7) sparks.push({ x: Lx + Math.random() * 30, y: top - 10 + Math.random() * (ch + 20), vx: -30 + Math.random() * 70 + vel * .6, vy: (Math.random() - .5) * 50, s: .8 + Math.random() * 1.8, c: PAL[Math.floor(Math.random() * 7)], l: .3 + Math.random() * .8 });
+    };
+    var last = 0;
+    var loop = function (now) {
+      var dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now;
+      if (visible) frame(now / 1000, dt);
+      requestAnimationFrame(loop);
+    };
+    measure(); frame(0, 0);
+    addEventListener("resize", function () { var o = off; measure(); off = o; });
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }, { rootMargin: "100px" }).observe(belt);
+    belt.addEventListener("pointerenter", function () { hovering = true; });
+    belt.addEventListener("pointerleave", function () { hovering = false; });
+    belt.addEventListener("pointerdown", function (e) {
+      if (e.button !== 0) return;
+      dragging = true; moved = 0; lastX = e.clientX; lastT = performance.now(); vel = 0;
+    });
+    addEventListener("pointermove", function (e) {
+      if (!dragging) return;
+      var dx = e.clientX - lastX, now = performance.now();
+      if (Math.abs(dx) > 0 && !belt.classList.contains("is-drag")) { moved += Math.abs(dx); if (moved > 4) { belt.classList.add("is-drag"); try { belt.setPointerCapture(e.pointerId); } catch (_) {} } }
+      off += dx; vel = dx / Math.max(8, now - lastT) * 1000 * .8 + vel * .2;
+      lastX = e.clientX; lastT = now;
+    });
+    var up = function () { if (!dragging) return; dragging = false; setTimeout(function () { belt.classList.remove("is-drag"); }, 0); };
+    addEventListener("pointerup", up); addEventListener("pointercancel", up);
+    belt.addEventListener("click", function (e) { if (moved > 4) { e.preventDefault(); e.stopPropagation(); } }, true);
+    belt.addEventListener("dragstart", function (e) { e.preventDefault(); });
+    belt.addEventListener("wheel", function (e) { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { vel += -e.deltaX * 6; e.preventDefault(); } }, { passive: false });
+    // Keyboard: bring a focused card fully past the line.
+    items.forEach(function (it, i) {
+      it.addEventListener("focusin", function () { hovering = true; var x = mod(off + i * span + span, period) - span; off += (Lx + 24) - x; vel = 0; });
+      it.addEventListener("focusout", function () { hovering = false; });
+    });
+    requestAnimationFrame(loop);
+  })();
+
 })();

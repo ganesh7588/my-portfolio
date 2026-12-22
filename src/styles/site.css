@@ -1146,3 +1146,46 @@ a:hover .sticker, .sticker:hover { transform: rotate(3deg) scale(1.06); }
 .stage--peach .stage-n, .stage--sky .stage-n { color: #fff; }
 .mq-star { color: var(--dot-red); }
 .polaroid { background: #ffffff; }
+
+/* ---------- Brief → clarity belt (situations) ----------
+   A conveyor of situation cards drifts right through a red scanner line.
+   Left of the line each card is still its raw brief in grey mono; at the line
+   it condenses out of red pixel dust into the finished card. */
+.belt-wrap { --scan-x: 50%; --cw: clamp(300px, 40vw, 600px); --ch: 380px; --gap: clamp(24px, 4vw, 64px); position: relative; margin-top: var(--s-7); }
+.belt-hint { font-family: var(--font-mono); font-size: var(--fs-xs); letter-spacing: .08em; text-transform: uppercase; color: var(--text-subtle); margin-bottom: var(--s-5); }
+.belt-hint span { color: var(--dot-red); margin-left: .6em; }
+.belt-cards { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--gap); overflow-x: auto; }
+.belt-item { margin: 0; flex: 0 0 var(--cw); }
+.belt-item[aria-hidden="true"], .belt-codes, .belt-fx, .belt-scan, .belt-badge, .belt-hint { display: none; }
+.belt-item .card { height: 100%; min-height: var(--ch); }
+.js .belt-wrap.is-live .belt-hint { display: block; }
+.js .belt-wrap.is-live { width: 100vw; margin-left: calc(50% - 50vw); }
+.js .belt-wrap.is-live .belt { overflow: hidden; }
+.js .belt-wrap.is-live .belt-hint { padding-inline: var(--gutter); max-width: var(--max); margin-inline: auto; box-sizing: border-box; }
+.js .belt-wrap.is-live .belt { position: relative; height: calc(var(--ch) + 130px); cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.js .belt-wrap.is-live .belt.is-drag { cursor: grabbing; }
+.js .belt-wrap.is-live .belt-cards { display: block; overflow: visible; position: absolute; inset: 0; }
+.js .belt-wrap.is-live .belt-item { display: block; position: absolute; top: 76px; left: 0; width: var(--cw); height: var(--ch); will-change: transform, clip-path; }
+.js .belt-wrap.is-live .belt-item .card { height: var(--ch); min-height: 0; overflow: hidden; }
+.js .belt-wrap.is-live .belt-item .card:hover { transform: none; }
+.js .belt-wrap.is-live .belt-codes { display: block; position: absolute; inset: 0; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22vw); mask-image: linear-gradient(90deg, transparent 0, #000 22vw); }
+.belt-code { position: absolute; top: 76px; left: 0; width: var(--cw); height: var(--ch); overflow: hidden; container-type: inline-size; visibility: hidden; }
+.belt-code pre { margin: 0; position: absolute; top: 0; font-family: var(--font-mono); font-size: clamp(10px, 2.3cqw, 13px); line-height: 1.5; white-space: pre; background: none; border: 0; padding: 0; }
+.bc-main { left: 0; color: var(--text-muted); }
+.bc-meta { left: 58%; color: var(--text-subtle); opacity: .7; }
+.js .belt-wrap.is-live .belt-fx { display: block; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.js .belt-wrap.is-live .belt-scan { display: block; position: absolute; left: var(--scan-x); width: 0; top: 62px; height: calc(var(--ch) + 40px); z-index: 1; pointer-events: none; }
+.belt-scan i { position: absolute; left: -2px; top: 0; bottom: 0; width: 4px; border-radius: 4px; background: linear-gradient(#ff5a5f, var(--dot-red) 12%, var(--dot-red) 88%, #ff5a5f); box-shadow: 0 0 10px 2px rgba(215, 25, 33, .75), 0 0 34px 10px rgba(215, 25, 33, .3); }
+.belt-scan b { position: absolute; left: 2px; top: 4%; bottom: 4%; width: 42px; background: linear-gradient(90deg, rgba(255, 60, 66, .45), transparent); filter: blur(6px); }
+.js .belt-wrap.is-live .belt-badge { display: flex; flex-direction: column; align-items: center; gap: 9px; position: absolute; left: var(--scan-x); transform: translateX(-50%); top: 0; pointer-events: none; z-index: 2; }
+.bb-label { font-size: 11.5px; color: var(--text-subtle); font-family: var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+.bb-pill { display: inline-flex; height: 26px; border-radius: 999px; overflow: hidden; box-shadow: 0 0 18px rgba(215, 25, 33, .35); font-family: var(--font-mono); font-size: 12.5px; font-weight: 700; align-items: stretch; }
+.bb-n { display: grid; place-items: center; background: var(--dot-red); color: #fff; padding: 0 11px 0 13px; }
+.bb-p { display: grid; place-items: center; background: #fbeaea; color: #a3121a; padding: 0 12px 0 10px; min-width: 10ch; font-variant-numeric: tabular-nums; }
+@media (max-width: 767px) {
+  .belt-wrap { --scan-x: 50%; --cw: 84vw; --ch: 400px; --gap: 7vw; }
+  .js .belt-wrap.is-live .belt-codes { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 30vw); mask-image: linear-gradient(90deg, transparent 0, #000 30vw); }
+  .belt-wrap { --scan-x: 14%; }
+  .js .belt-wrap.is-live .belt-badge { transform: translateX(-14%); align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) { .belt-hint span::after { content: ""; } }

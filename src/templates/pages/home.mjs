@@ -1,5 +1,13 @@
 import { page, esc, join, ctaBand } from "../layout.mjs";
 import { hero, principles, situations, testimonials, profile } from "../../content/site.mjs";
+
+// The raw brief each situation arrives as, shown left of the scanner line.
+const BRIEFS = {
+  "01": ["brief.txt", "---------", "ask:       a product for a new market", "deadline:  four weeks", "platforms: two", "brand:     not yet", "system:    nothing to lean on", "", "open questions: most of them"],
+  "02": ["brief.txt", "---------", "ask:        a first credit card", "space:      regulated", "shipped before: never", "research:   has to steer", "compliance: in the room, day one", "", "open questions: most of them"],
+  "03": ["brief.txt", "---------", "ask:       make six products feel like one", "platforms: three", "shared language: none", "each new feature: costs twice", "", "open questions: most of them"],
+};
+const briefOf = (s) => (BRIEFS[s.n] || [s.title, s.body]).join("\n");
 import { articles, featured, postHref, isExternal } from "../../content/writing.mjs";
 import { projects } from "../../content/projects.mjs";
 import { featureSplit, isoCollage, doodle, marquee, note, quoteShowcase } from "../blocks.mjs";
@@ -66,22 +74,19 @@ ${marquee(["Credit cards", "New markets", "Home insurance", "Design systems", "F
     <div class="section-head section-head--wide">
       <div><p class="eyebrow">When teams bring me in</p><h2 id="sit-h">The moments teams<br> <span class="hl">call me in</span>.</h2></div>
     </div>
-    <div class="scroller" data-scroller>
-      <div class="scroller-bar">
-        <p class="scroller-count" aria-live="polite"><span data-scroller-index>01</span> / ${String(situations.length).padStart(2, "0")}</p>
-        <div class="scroller-nav">
-          <button type="button" class="icon-btn" data-scroller-prev aria-label="Previous situation">←</button>
-          <button type="button" class="icon-btn" data-scroller-next aria-label="Next situation">→</button>
-        </div>
-      </div>
-      <ul class="scroller-track" tabindex="0" aria-label="Situations, scroll sideways">
-        ${join(situations, (s) => `<li class="scroller-item"><a class="card card--situation card--color tint-${["butter","sky","peach"][Number(s.n) % 3]}" href="work/${esc(s.slug)}/">
+    <div class="belt-wrap" data-belt>
+      <p class="belt-hint" aria-hidden="true">Each one arrives as a messy brief. Watch it pass the line. <span>Drag to scrub</span></p>
+      <div class="belt" aria-label="Situations">
+        <div class="belt-codes" aria-hidden="true">${join([...situations, ...situations], (s) => `<div class="belt-code"><pre class="bc-main">${esc(briefOf(s))}</pre><pre class="bc-meta">${esc(`// as it arrived\n// story ${s.n} of ${String(situations.length).padStart(2, "0")}\n// → /work/${s.slug}`)}</pre></div>`)}</div>
+        <ul class="belt-cards">${join([...situations, ...situations], (s, i) => `<li class="belt-item"${i >= situations.length ? ' aria-hidden="true"' : ""}><a class="card card--situation card--color tint-${["butter","sky","peach"][Number(s.n) % 3]}" href="work/${esc(s.slug)}/"${i >= situations.length ? ' tabindex="-1"' : ""}>
           <span class="situation-n" aria-hidden="true">${esc(s.n)}</span>
           <h3>${esc(s.title)}</h3><p>${esc(s.body)}</p>
           <span class="link-arrow">${esc(s.cta)}</span>
-        </a></li>`)}
-      </ul>
-      <div class="scroller-progress" aria-hidden="true"><span data-scroller-bar></span></div>
+        </a></li>`)}</ul>
+        <canvas class="belt-fx" aria-hidden="true"></canvas>
+        <div class="belt-scan" aria-hidden="true"><i></i><b></b></div>
+        <div class="belt-badge" aria-hidden="true"><span class="bb-label">From brief to clarity</span><span class="bb-pill"><span class="bb-n" data-belt-n>01</span><span class="bb-p" data-belt-p>0% clear</span></span></div>
+      </div>
     </div>
   </div>
 </section>
