@@ -154,7 +154,7 @@ export function designSystemPage() {
     </table></div>
 
     <h3 class="mt-7">Type</h3>
-    <p class="muted max-60">Newsreader for display, Inter for reading, a system monospace for data. Six steps, fluid between 390px and 1440px.</p>
+    <p class="muted max-60">Newsreader for editorial headlines, Space Grotesk for reading, Space Mono for labels and Doto, a dot-matrix face, for numbers and big accents. Six steps, fluid between 390px and 1440px.</p>
     <div class="type-scale">${join(type, (t) => `<div class="type-row"><span><strong>${esc(t[0])}</strong><br><code>${esc(t[1])} · ${esc(t[2])}</code></span><span style="${t[3]}">${esc(t[4])}</span></div>`)}</div>
 
     <div class="grid-2 mt-7">

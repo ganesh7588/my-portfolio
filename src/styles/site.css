@@ -41,8 +41,9 @@
 
   /* Type */
   --font-display: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-sans: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-dot: "Doto", "Space Mono", monospace;
   --fs-xs: .75rem;
   --fs-sm: .875rem;
   --fs-md: 1rem;
@@ -1009,7 +1010,7 @@ a:hover .sticker, .sticker:hover { transform: rotate(3deg) scale(1.06); }
 }
 
 /* Pixel accents: dissolve reveals, a grid-snapping trail, chunky stepped hovers */
-:root { --font-pixel: "Pixelify Sans", var(--font-mono); }
+:root { --font-pixel: var(--font-mono); }
 .sticker, .essay-no { font-family: var(--font-pixel); letter-spacing: .02em; }
 .sticker--hero { font-family: var(--font-pixel); font-size: 1.05rem; }
 .essay-no { font-size: 2rem; }
@@ -1088,3 +1089,31 @@ a:hover .sticker, .sticker:hover { transform: rotate(3deg) scale(1.06); }
   .trust-track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; }
   .qa--scribble.is-lit { animation: none; }
 }
+
+/* ---------- Dot-matrix accents (Nothing-style type) ----------
+   Doto for numbers and big display accents, Space Mono uppercase for labels,
+   Space Grotesk for reading. A signal red marks small live details. */
+:root { --dot-red: #d71921; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --dot-red: #ff4b4b; } }
+:root[data-theme="dark"] { --dot-red: #ff4b4b; }
+.metric-num, .stage-n, .situation-n, .lifemap-n, .essay-no, .sticker--hero, .qs-avatar { font-family: var(--font-dot); font-weight: 900; letter-spacing: 0; }
+.metric-num { font-size: clamp(2.6rem, 1.8rem + 2.6vw, 4.2rem); line-height: .95; }
+.situation-n { font-size: clamp(4rem, 3rem + 4vw, 6.5rem); }
+.stage-n { font-size: clamp(2.4rem, 2rem + 1.4vw, 3.2rem); }
+.sticker--hero { font-size: 1.05rem; line-height: 1.05; text-transform: uppercase; }
+.essay-no { font-size: 2.2rem; }
+.qs-avatar { font-size: 1.2rem; }
+.footer-word { font-family: var(--font-dot); font-style: normal; font-weight: 900; letter-spacing: -.01em; text-transform: uppercase; font-size: clamp(2.6rem, .6rem + 9vw, 9rem); color: color-mix(in srgb, var(--text) 14%, transparent); }
+.marquee-track { font-family: var(--font-dot); font-style: normal; font-weight: 900; text-transform: uppercase; letter-spacing: .02em; font-size: clamp(1.4rem, 1rem + 1.6vw, 2.3rem); }
+.mq-star { color: var(--dot-red); }
+.rotator-word { font-family: var(--font-dot); font-style: normal; font-weight: 900; text-transform: uppercase; font-size: .9em; letter-spacing: .02em; }
+.eyebrow { font-family: var(--font-mono); font-weight: 400; letter-spacing: .12em; text-transform: uppercase; }
+.eyebrow--accent { font-family: var(--font-mono); font-size: var(--fs-xs); letter-spacing: .12em; text-transform: uppercase; display: inline-flex; align-items: center; gap: .6em; }
+.eyebrow--accent::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--dot-red); flex: none; animation: rec 2.4s steps(1) infinite; }
+.eyebrow--accent .doodle--inline { display: none; }
+@keyframes rec { 0%, 60% { opacity: 1; } 61%, 100% { opacity: .25; } }
+.card-n, .tag, .work-meta, .metric-source, .offer-dur, .trust-chip, .pill-link, .mail-copy, .sticker { font-family: var(--font-mono); }
+.sticker, .pill-link, .mail-copy, .trust-chip { letter-spacing: .1em; }
+.cta-scene h2, .qs-text { font-family: var(--font-sans); letter-spacing: -.045em; }
+.scroller-count, .loop span:first-child { font-family: var(--font-dot); font-weight: 900; font-size: 1rem; }
+@media (prefers-reduced-motion: reduce) { .eyebrow--accent::before { animation: none; } }
