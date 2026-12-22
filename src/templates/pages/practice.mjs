@@ -1,5 +1,5 @@
 import { page, esc, join, ctaBand } from "../layout.mjs";
-import { doodle, note } from "../blocks.mjs";
+import { doodle, note, quoteShowcase } from "../blocks.mjs";
 import { freelance as f } from "../../content/freelance.mjs";
 import { articles, categories, drafts, framework, featured, postHref, isExternal } from "../../content/writing.mjs";
 import { profile, aboutBio, timeline, capabilities, testimonials, principles, currently } from "../../content/site.mjs";
@@ -183,9 +183,9 @@ export function aboutPage() {
   <div class="container">
     <div class="section-head"><div><p class="eyebrow">How I lead</p><h2>How I like to work, and the <span class="hl">catch</span> in each.</h2></div><a class="link-arrow" href="${root}process/">The full process</a></div>
     <div class="grid-3">${join(principles, (p) => `<div class="card"><span class="card-n">${esc(p.n)}</span><h3>${esc(p.title)}</h3><p>${esc(p.tradeoff)}</p></div>`)}</div>
-    <blockquote class="testimonial mt-9"><p>“${esc(testimonials[0].quote)}”</p><cite><strong>${esc(testimonials[0].who)}</strong>${esc(testimonials[0].what)}</cite></blockquote>
   </div>
 </section>
+${quoteShowcase(testimonials[0])}
 ${ctaBand(root)}`;
   return page({ path: "about/", title: "About", description: `${profile.name}: product design lead with twelve years across banking, credit, payments, identity and insurance.`, body, section: "about/" });
 }

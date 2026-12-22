@@ -2,7 +2,7 @@ import { page, esc, join, ctaBand } from "../layout.mjs";
 import { hero, principles, situations, testimonials, profile } from "../../content/site.mjs";
 import { articles, featured, postHref, isExternal } from "../../content/writing.mjs";
 import { projects } from "../../content/projects.mjs";
-import { featureSplit, isoCollage, doodle, marquee, note } from "../blocks.mjs";
+import { featureSplit, isoCollage, doodle, marquee, note, quoteShowcase } from "../blocks.mjs";
 
 const TINTS = ["peach", "mint", "lilac", "butter", "sky"];
 const ICONS = ["compass", "bulb", "scale"];
@@ -96,11 +96,7 @@ ${marquee(["Credit cards", "New markets", "Home insurance", "Design systems", "F
   </div>
 </section>
 
-<section class="section section--band" aria-label="Testimonial">
-  <div class="container">
-    ${doodle("star", "doodle--quote")}<blockquote class="testimonial"><p>“${esc(testimonials[0].quote)}”</p><cite><strong>${esc(testimonials[0].who)}</strong>${esc(testimonials[0].what)}</cite></blockquote>
-  </div>
-</section>
+${quoteShowcase(testimonials[0], { trusted: [...hero.proof, ...projects.filter((p) => ["identitysense", "upi-home"].includes(p.id)).map((p) => p.publicName)] })}
 
 <section class="section" aria-labelledby="more-h">
   <div class="container">

@@ -73,6 +73,12 @@ export const testimonials = [
     quote: "Ganesh creates clarity where there is ambiguity. He challenges the team to think deeper, keeps everyone aligned to the customer problem, and never asks for a standard solution when a better one is possible.",
     who: "Rohan Mehra",
     what: "VP, Digital Banking",
+    // Phrases drawn with an accent in the animated quote: a marker scrawl, a hand-drawn underline, a highlight.
+    accents: [
+      { phrase: "clarity", style: "scribble" },
+      { phrase: "the customer problem", style: "under" },
+      { phrase: "a better one is possible", style: "mark" },
+    ],
   },
 ];
 

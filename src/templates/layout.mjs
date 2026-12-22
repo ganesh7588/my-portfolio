@@ -51,7 +51,7 @@ export function page({ path, title, description, body, section, ogImage }) {
 <link rel="icon" href="${r("assets/img/site/mark.svg")}" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&family=Inter:wght@400;500;600&family=Caveat:wght@500;700&family=Pixelify+Sans:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&family=Inter:wght@400;500;600&family=Caveat:wght@500;700&family=Pixelify+Sans:wght@500;600&family=Permanent+Marker&display=swap">
 <link rel="stylesheet" href="${r("assets/site.css")}">
 <script>
   (function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}document.documentElement.classList.add("js");})();

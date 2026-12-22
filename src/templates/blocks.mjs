@@ -220,3 +220,39 @@ export function marquee(items, { reverse = false } = {}) {
 export function note(text, { cls = "", arrow = "" } = {}) {
   return `<span class="note ${cls}" aria-hidden="true">${esc(text)}${arrow ? doodle(arrow, "note-arrow") : ""}</span>`;
 }
+
+// Animated quote showcase. Words fill in as the section scrolls through view;
+// accent phrases get a marker scrawl, a hand-drawn underline or a highlight.
+// Screen readers get the plain quote once; the animated copy is aria-hidden.
+export function quoteShowcase(t, { eyebrow = "Trusted quietly, by the teams I lead", trusted = [] } = {}) {
+  const accents = t.accents || [];
+  let segs = [{ text: t.quote }];
+  accents.forEach((a) => {
+    segs = segs.flatMap((s) => {
+      if (s.style || !s.text.includes(a.phrase)) return [s];
+      const [before, ...rest] = s.text.split(a.phrase);
+      return [{ text: before }, { text: a.phrase, style: a.style }, { text: rest.join(a.phrase) }];
+    });
+  });
+  const words = (txt) => txt.split(/(\s+)/).map((w) => (/^\s+$/.test(w) || !w ? w : `<span class="qw">${esc(w)}</span>`)).join("");
+  const under = `<svg class="qa-under" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 9c30-6 52 4 80-1s50-6 78 0 54 3 76-2 40-3 60 1" /></svg>`;
+  const body = segs.map((s) => {
+    if (!s.style) return words(s.text);
+    return `<span class="qa qa--${s.style}">${words(s.text)}${s.style === "under" ? under : ""}</span>`;
+  }).join("");
+  const initials = t.who.split(" ").map((n) => n[0]).join("").slice(0, 2);
+  const chips = trusted.map((x) => `<span class="trust-chip">${esc(x)}</span>`).join("");
+  return `<section class="quote-show" data-quote aria-labelledby="qs-h">
+  <div class="container">
+    <p class="eyebrow eyebrow--accent quote-eyebrow" id="qs-h">${esc(eyebrow)}</p>
+    <figure class="qs-figure">
+      <blockquote class="qs-quote">
+        <p class="visually-hidden">${esc(t.quote)}</p>
+        <p class="qs-text" aria-hidden="true"><span class="qs-mark">“</span>${body}<span class="qs-mark">”</span></p>
+      </blockquote>
+      <figcaption class="qs-cite"><span class="qs-avatar" aria-hidden="true">${esc(initials)}</span><span><strong>${esc(t.who)}</strong><span>${esc(t.what)}</span></span></figcaption>
+    </figure>
+  </div>
+  ${trusted.length ? `<div class="trust-row" aria-label="Teams I've designed for"><div class="trust-track">${chips}${chips.replace(/class="trust-chip"/g, 'class="trust-chip" aria-hidden="true"')}</div></div>` : ""}
+</section>`;
+}

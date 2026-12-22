@@ -777,3 +777,33 @@
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(copy.getAttribute("data-copy")).then(done, fail); else fail();
   });
 })();
+
+/* Quote showcase: words fill in with scroll; accents light up as they are reached. */
+(function () {
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll("[data-quote]").forEach(function (sec) {
+    var words = Array.prototype.slice.call(sec.querySelectorAll(".qw"));
+    var accents = sec.querySelectorAll(".qa");
+    if (reduce || !words.length) { accents.forEach(function (a) { a.classList.add("is-lit"); }); return; }
+    sec.setAttribute("data-quote-ready", "");
+    var text = sec.querySelector(".qs-text"), ticking = false;
+    var update = function () {
+      ticking = false;
+      var r = text.getBoundingClientRect(), vh = window.innerHeight;
+      // 0 when the quote's top enters the lower tenth of the viewport; 1 by the time it sits mid-screen.
+      var p = (vh * .9 - r.top) / Math.max(1, r.height + vh * .1);
+      p = Math.max(0, Math.min(1, p));
+      var n = Math.round(p * words.length);
+      for (var i = 0; i < words.length; i++) words[i].classList.toggle("is-on", i < n);
+      accents.forEach(function (a) {
+        var ws = a.querySelectorAll(".qw"), lastW = ws[ws.length - 1];
+        if (lastW && lastW.classList.contains("is-on")) a.classList.add("is-lit");
+      });
+    };
+    var onScroll = function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    update();
+  });
+})();
