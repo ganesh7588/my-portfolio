@@ -772,8 +772,9 @@
   // Copy-email button.
   var copy = host.querySelector("[data-copy]");
   if (copy) copy.addEventListener("click", function () {
-    var done = function () { copy.textContent = "Copied ✓"; copy.classList.add("is-done"); setTimeout(function () { copy.textContent = "Copy"; copy.classList.remove("is-done"); }, 1800); };
-    var fail = function () { copy.textContent = "Press ⌘/Ctrl+C"; var a = copy.previousElementSibling; if (a) { var r = document.createRange(); r.selectNodeContents(a); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); } };
+    var lbl = copy.querySelector(".lbl") || copy;
+    var done = function () { lbl.textContent = "Copied"; copy.classList.add("is-done"); setTimeout(function () { lbl.textContent = "Copy"; copy.classList.remove("is-done"); }, 1800); };
+    var fail = function () { lbl.textContent = "Press ⌘/Ctrl+C"; var a = copy.previousElementSibling; if (a) { var r = document.createRange(); r.selectNodeContents(a); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); } };
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(copy.getAttribute("data-copy")).then(done, fail); else fail();
   });
 })();
@@ -1057,6 +1058,22 @@
     new MutationObserver(colours).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     matchMedia("(prefers-color-scheme: dark)").addEventListener("change", colours);
     requestAnimationFrame(loop);
+  })();
+
+
+  // Contact brief form: compose a tidy email in the visitor's own mail app.
+  (function () {
+    var form = document.querySelector("[data-brief-form]");
+    if (!form) return;
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var what = form.querySelector("#bf-what").value.trim();
+      var more = form.querySelector("#bf-more").value.trim();
+      var role = form.querySelector("input[name=role]").checked;
+      var subject = (role ? "Full-time role: " : "Project: ") + what;
+      var body = "Hi Ganesh,\n\n" + (more || "What we're building: " + what) + "\n\nThanks,";
+      location.href = form.getAttribute("action") + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    });
   })();
 
 })();
