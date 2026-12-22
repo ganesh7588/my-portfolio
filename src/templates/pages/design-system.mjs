@@ -30,21 +30,21 @@ const colours = [
   { name: "Ink", token: "--ink", hex: "#0b0b0c", note: "19.2:1 on paper" },
   { name: "Ink muted", token: "--ink-muted", hex: "#4f4f55", note: "7.9:1 on paper" },
   { name: "Ink subtle", token: "--ink-subtle", hex: "#66666d", note: "5.5:1 on paper · metadata" },
-  { name: "Signal", token: "--signal", hex: "#1b36ff", note: "6.8:1 on paper · links, focus" },
-  { name: "Signal wash", token: "--signal-wash", hex: "#eceefe", note: "Highlight surfaces" },
-  { name: "Flare", token: "--flare", hex: "#c2410c", note: "5.0:1 on paper · section labels" },
+  { name: "Signal red", token: "--signal", hex: "#d71921", note: "5.0:1 on paper · links, focus, live dots" },
+  { name: "Signal wash", token: "--signal-wash", hex: "#fbeaea", note: "Highlight surfaces" },
+  { name: "Label grey", token: "--flare", hex: "#4f4f55", note: "7.9:1 on paper · section labels" },
 ];
 
 const contrast = [
   ["Ink on paper", "#0b0b0c / #fcfcfa", "19.2:1", "AAA"],
   ["Ink muted on paper", "#4f4f55 / #fcfcfa", "7.9:1", "AAA"],
   ["Ink subtle on paper", "#66666d / #fcfcfa", "5.5:1", "AA"],
-  ["Signal on paper", "#1b36ff / #fcfcfa", "6.8:1", "AA"],
-  ["Signal on signal wash", "#1b36ff / #eceefe", "6.0:1", "AA"],
-  ["Flare on paper", "#c2410c / #fcfcfa", "5.0:1", "AA"],
-  ["Dark: flare on ground", "#ff9a62 / #0d0d10", "9.3:1", "AAA"],
+  ["Signal red on paper", "#d71921 / #fcfcfa", "5.0:1", "AA"],
+  ["White on signal red", "#ffffff / #d71921", "5.2:1", "AA"],
+  ["Paper on ink card", "#f4f4f1 / #0b0b0c", "17.9:1", "AAA"],
+  ["Dark: label grey on ground", "#b4b4bd / #0d0d10", "9.4:1", "AAA"],
   ["Dark: text on ground", "#f1f1ee / #0d0d10", "17.1:1", "AAA"],
-  ["Dark: signal on ground", "#93a2ff / #0d0d10", "8.2:1", "AAA"],
+  ["Dark: signal red on ground", "#ff5a5f / #0d0d10", "6.4:1", "AA"],
 ];
 
 const type = [
@@ -154,7 +154,7 @@ export function designSystemPage() {
     </table></div>
 
     <h3 class="mt-7">Type</h3>
-    <p class="muted max-60">Newsreader for display, Inter for reading, a system monospace for data. Six steps, fluid between 390px and 1440px.</p>
+    <p class="muted max-60">Newsreader for editorial headlines, Space Grotesk for reading, Space Mono for labels and Doto, a dot-matrix face, for numbers and big accents. Six steps, fluid between 390px and 1440px.</p>
     <div class="type-scale">${join(type, (t) => `<div class="type-row"><span><strong>${esc(t[0])}</strong><br><code>${esc(t[1])} · ${esc(t[2])}</code></span><span style="${t[3]}">${esc(t[4])}</span></div>`)}</div>
 
     <div class="grid-2 mt-7">

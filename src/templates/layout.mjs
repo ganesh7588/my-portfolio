@@ -1,5 +1,8 @@
 import { profile, nav } from "../content/site.mjs";
 
+// Dot-matrix chevron used on mono buttons: five dots in a ">" shape.
+export const dotArrow = `<svg class="dot-arrow" viewBox="0 0 10 14" width="10" height="14" aria-hidden="true"><circle cx="2" cy="2" r="1.3"/><circle cx="5" cy="4.5" r="1.3"/><circle cx="8" cy="7" r="1.3"/><circle cx="5" cy="9.5" r="1.3"/><circle cx="2" cy="12" r="1.3"/></svg>`;
+
 /** Escape text for HTML. */
 export const esc = (v = "") =>
   String(v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -51,7 +54,7 @@ export function page({ path, title, description, body, section, ogImage }) {
 <link rel="icon" href="${r("assets/img/site/mark.svg")}" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&family=Inter:wght@400;500;600&family=Caveat:wght@500;700&family=Pixelify+Sans:wght@500;600&family=Permanent+Marker&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Doto:wght@600;800;900&family=Caveat:wght@500;700&family=Permanent+Marker&display=swap">
 <link rel="stylesheet" href="${r("assets/site.css")}">
 <script>
   (function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}document.documentElement.classList.add("js");})();
@@ -132,12 +135,12 @@ export function ctaBand(root, { eyebrow = "Let’s make something", title = "Bui
     <p class="cta-body">${esc(body)}</p>
     <div class="mail-pill">
       <a href="mailto:${esc(profile.email)}">${esc(profile.email)}</a>
-      <button type="button" class="mail-copy" data-copy="${esc(profile.email)}">Copy</button>
+      <button type="button" class="mail-copy btn-dot btn-dot--red" data-copy="${esc(profile.email)}"><span class="lbl">Copy</span>${dotArrow}</button>
     </div>
     <div class="cta-links">
-      <a class="pill-link" href="${esc(profile.links.linkedin)}" rel="me noopener">LinkedIn ↗</a>
-      <a class="pill-link" href="${root}freelance/">Ways to work together</a>
-      <a class="pill-link" href="${root}contact/">Say hello</a>
+      <a class="pill-link btn-dot btn-dot--dark" href="${esc(profile.links.linkedin)}" rel="me noopener">LinkedIn ${dotArrow}</a>
+      <a class="pill-link btn-dot btn-dot--light" href="${root}freelance/">Ways to work together ${dotArrow}</a>
+      <a class="pill-link btn-dot btn-dot--light" href="${root}contact/">Say hello ${dotArrow}</a>
     </div>
     <p class="scene-hint" aria-hidden="true">tap the sky to release a lantern</p>
   </div>

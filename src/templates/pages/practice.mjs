@@ -1,4 +1,4 @@
-import { page, esc, join, ctaBand } from "../layout.mjs";
+import { page, esc, join, ctaBand, dotArrow } from "../layout.mjs";
 import { doodle, note, quoteShowcase } from "../blocks.mjs";
 import { freelance as f } from "../../content/freelance.mjs";
 import { articles, categories, drafts, framework, featured, postHref, isExternal } from "../../content/writing.mjs";
@@ -201,7 +201,7 @@ export function contactPage() {
       <p class="eyebrow eyebrow--accent">Contact</p>
       <h1 style="font-size:clamp(2.25rem,1.4rem + 3.2vw,4.25rem)">Tell me what you’re dreaming up, <span class="hl">and by when</span>.</h1>
       <p class="lede">Lead roles, freelance projects, talks or just a design chat: email is the quickest way to reach me. ${esc(profile.responseTime)}</p>
-      <div class="btn-row"><a class="btn btn--accent" href="mailto:${esc(profile.email)}?subject=${subject}&body=${brief}">Email me a brief</a><a class="btn btn--secondary" href="${root}freelance/">Freelance engagements</a></div>
+      <div class="btn-row"><a class="btn-dot btn-dot--red" href="#brief">Write me a brief ${dotArrow}</a><a class="btn-dot btn-dot--dark" href="${root}freelance/">Freelance engagements ${dotArrow}</a></div>
     </div>
     <div class="stack">
       <div class="contact-item"><span class="eyebrow">Email</span><a href="mailto:${esc(profile.email)}">${esc(profile.email)}</a></div>
@@ -211,17 +211,21 @@ export function contactPage() {
     </div>
   </div>
 </section>
-<section class="section section--muted">
-  <div class="container--narrow brief-template stack">
-    <p class="eyebrow">A useful first email answers five questions</p>
-    <ol class="stack">
-      <li>What you're building, and what stage it's at.</li>
-      <li>Who it's for: customers, staff, partners.</li>
-      <li>The deadline, launch or decision driving the timing.</li>
-      <li>Who's on the team today: design, product, engineering.</li>
-      <li>What a good outcome looks like in three months.</li>
-    </ol>
-    <p class="muted">The “Email me a brief” button above opens a draft with these questions already filled in.</p>
+<section class="section">
+  <div class="container">
+    <div class="mail-panel" id="brief">
+      <h2>Send me a brief</h2>
+      <p class="mail-panel-lede">Answer a few lines here and your email app opens with everything filled in. Nothing is stored on this site.</p>
+      <form class="mail-form" data-brief-form action="mailto:${esc(profile.email)}" method="get" enctype="text/plain">
+        <label class="visually-hidden" for="bf-what">What are you building?</label>
+        <input class="mail-input" id="bf-what" name="subject" type="text" placeholder="What are you building?" required autocomplete="off">
+        <label class="visually-hidden" for="bf-more">The details</label>
+        <textarea class="mail-input mail-input--area" id="bf-more" name="body" rows="5" placeholder="Who it’s for, the deadline driving it, who’s on the team, and what a good outcome looks like in three months."></textarea>
+        <label class="mail-check"><input type="checkbox" name="role" value="yes"><span class="mail-box" aria-hidden="true"></span><span>This is about a full-time role</span></label>
+        <button class="btn-dot btn-dot--red btn-dot--block" type="submit">Compose email ${dotArrow}</button>
+      </form>
+      <p class="mail-panel-alt">Prefer your own words? <a href="mailto:${esc(profile.email)}?subject=${subject}&body=${brief}">Open a blank brief</a></p>
+    </div>
   </div>
 </section>`;
   return page({ path: "contact/", title: "Contact", description: "Get in touch about design leadership roles, freelance engagements, speaking or writing.", body, section: "contact/" });

@@ -356,7 +356,7 @@
 
     var burst = function (b) {
       if (reduce) return;
-      var colors = ["#ff9a62", "#1b36ff", "#c2410c", "#93a2ff", "#1f6b3f"];
+      var colors = ["#d71921", "#0b0b0c", "#ff5a5f", "#8a8a90", "#d71921"];
       for (var i = 0; i < 10; i++) {
         var p = document.createElement("span");
         p.className = "react-burst";
@@ -399,8 +399,8 @@
 
   // Design-system token demo.
   var themes = {
-    light: { "--d-bg": "#f6f6f2", "--d-surface": "#ffffff", "--d-ink": "#111111", "--d-muted": "#5c5c63", "--d-line": "#e3e3dc", "--d-accent": "#1b36ff", "--d-accent-ink": "#ffffff" },
-    dark: { "--d-bg": "#0f1014", "--d-surface": "#181a20", "--d-ink": "#f1f1ee", "--d-muted": "#a9a9b3", "--d-line": "#2c2e36", "--d-accent": "#93a2ff", "--d-accent-ink": "#0b0b0c" },
+    light: { "--d-bg": "#f6f6f2", "--d-surface": "#ffffff", "--d-ink": "#111111", "--d-muted": "#5c5c63", "--d-line": "#e3e3dc", "--d-accent": "#d71921", "--d-accent-ink": "#ffffff" },
+    dark: { "--d-bg": "#0f1014", "--d-surface": "#181a20", "--d-ink": "#f1f1ee", "--d-muted": "#a9a9b3", "--d-line": "#2c2e36", "--d-accent": "#ff5a5f", "--d-accent-ink": "#0b0b0c" },
     partner: { "--d-bg": "#f3f7f4", "--d-surface": "#ffffff", "--d-ink": "#10261b", "--d-muted": "#4a5e53", "--d-line": "#d7e3db", "--d-accent": "#0f7a4a", "--d-accent-ink": "#ffffff" },
   };
   document.querySelectorAll("[data-demo]").forEach(function (demo) {
@@ -470,7 +470,7 @@
   var ink = document.querySelector("[data-ink]");
   if (ink && ink.getContext) {
     var ctx = ink.getContext("2d"), W = 0, H = 0, px = .7, py = .3, tx = .7, ty = .3, t0 = performance.now(), running = true;
-    var cols = function () { return ["--tint-peach", "--tint-lilac", "--tint-mint", "--tint-butter", "--tint-sky"].map(css); };
+    var cols = function () { return ["--blob-1", "--blob-2", "--blob-3", "--blob-4", "--blob-5"].map(css); };
     var palette = cols();
     var size = function () { var r = ink.getBoundingClientRect(); W = ink.width = Math.max(1, r.width / 3); H = ink.height = Math.max(1, r.height / 3); };
     var blobs = [[.72, .28, .34, 0], [.88, .62, .3, 1.7], [.55, .7, .26, 3.1], [.2, .2, .22, 4.4], [.95, .15, .2, 5.6]];
@@ -594,8 +594,8 @@
     return a ? a === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
   };
   var palettes = {
-    light: { skyTop: "#eef2ff", skyMid: "#f6e8f2", skyLow: "#ffd9c7", sun: "#f6a25a", sunHi: "#ffc978", far: "#c9c3ef", mid: "#9d93dd", near: "#6f66c4", tree: "#2f746c", treeHi: "#3f8f7f", lake: "#dfe2f6", ground: "#eef0fa", cloud: "#ffffff", bird: "#5b5680", lantern: ["#e3572b", "#f6a03a", "#ffd36b"] },
-    dark: { skyTop: "#0b0d1e", skyMid: "#1a1838", skyLow: "#3a2a55", sun: "#efe3bf", sunHi: "#fff6d8", far: "#3d3672", mid: "#2b275c", near: "#1e1b45", tree: "#0f2d2c", treeHi: "#16403b", lake: "#141532", ground: "#0e0f1c", cloud: "#3a3868", bird: "#a7a3d6", lantern: ["#ff6a3d", "#ffac4d", "#ffe08a"] },
+    light: { skyTop: "#f4f4f2", skyMid: "#ececea", skyLow: "#e0e0dd", sun: "#d71921", sunHi: "#ff5a5f", far: "#c6c6c3", mid: "#9a9a98", near: "#5e5e60", tree: "#1c1c1e", treeHi: "#3a3a3d", lake: "#e2e2df", ground: "#efefed", cloud: "#ffffff", bird: "#3a3a3d", lantern: ["#d71921", "#ff5a5f", "#ffffff"] },
+    dark: { skyTop: "#050506", skyMid: "#0c0c0e", skyLow: "#18181b", sun: "#f1f1ee", sunHi: "#ffffff", far: "#2e2e33", mid: "#222226", near: "#161619", tree: "#0a0a0b", treeHi: "#1c1c1f", lake: "#101012", ground: "#0a0a0b", cloud: "#26262a", bird: "#8a8a90", lantern: ["#d71921", "#ff5a5f", "#ffd2d2"] },
   };
 
   function build() {
@@ -772,8 +772,9 @@
   // Copy-email button.
   var copy = host.querySelector("[data-copy]");
   if (copy) copy.addEventListener("click", function () {
-    var done = function () { copy.textContent = "Copied ✓"; copy.classList.add("is-done"); setTimeout(function () { copy.textContent = "Copy"; copy.classList.remove("is-done"); }, 1800); };
-    var fail = function () { copy.textContent = "Press ⌘/Ctrl+C"; var a = copy.previousElementSibling; if (a) { var r = document.createRange(); r.selectNodeContents(a); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); } };
+    var lbl = copy.querySelector(".lbl") || copy;
+    var done = function () { lbl.textContent = "Copied"; copy.classList.add("is-done"); setTimeout(function () { lbl.textContent = "Copy"; copy.classList.remove("is-done"); }, 1800); };
+    var fail = function () { lbl.textContent = "Press ⌘/Ctrl+C"; var a = copy.previousElementSibling; if (a) { var r = document.createRange(); r.selectNodeContents(a); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); } };
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(copy.getAttribute("data-copy")).then(done, fail); else fail();
   });
 })();
@@ -806,4 +807,273 @@
     window.addEventListener("resize", onScroll);
     update();
   });
+
+  // Brief → clarity belt: situation cards drift right through a scanner line.
+  // Left of the line a card shows its raw brief; at the line it condenses out of
+  // red pixel dust into the finished card. Hover slows it, drag scrubs it.
+  (function () {
+    var wrap = document.querySelector("[data-belt]");
+    if (!wrap || !window.CanvasRenderingContext2D) return;
+    var belt = wrap.querySelector(".belt");
+    var items = [].slice.call(wrap.querySelectorAll(".belt-item"));
+    var codes = [].slice.call(wrap.querySelectorAll(".belt-code"));
+    var scan = wrap.querySelector(".belt-scan");
+    var cv = wrap.querySelector(".belt-fx"), cx = cv.getContext("2d");
+    var nEl = wrap.querySelector("[data-belt-n]"), pEl = wrap.querySelector("[data-belt-p]");
+    var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var N = items.length, half = N / 2;
+    wrap.classList.add("is-live");
+    var W, cw, ch, gap, span, period, Lx, top, dpr, off, vel = 0, hover = 0, hovering = false, dragging = false, moved = 0, lastX = 0, lastT = 0, visible = true;
+    var PAL = ["#8f0e15", "#b3121a", "#d71921", "#ff2a2f", "#ff7a7e", "#ffd0d2", "#ffffff"];
+    var hash = function (a, b, c) { var h = (a * 374761393 + b * 668265263 + c * 2147483647) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+    var measure = function () {
+      var r = belt.getBoundingClientRect();
+      W = r.width; cw = items[0].offsetWidth; ch = items[0].offsetHeight; top = items[0].offsetTop;
+      gap = parseFloat(getComputedStyle(wrap.querySelector(".belt-cards")).columnGap) || 48;
+      span = cw + gap; period = span * N;
+      Lx = scan.getBoundingClientRect().left - r.left;
+      dpr = Math.min(2, devicePixelRatio || 1);
+      cv.width = Math.round(W * dpr); cv.height = Math.round(r.height * dpr);
+      if (off == null) off = Lx - 0.38 * cw - span;
+    };
+    var auto = function () { return reduce ? 0 : Math.min(140, innerWidth * .06); };
+    var mod = function (a, n) { return ((a % n) + n) % n; };
+    var current = -1, shown = 0, sparks = [];
+    var frame = function (t, dt) {
+      if (!dragging) {
+        hover += ((hovering ? 1 : 0) - hover) * Math.min(1, dt * 4);
+        var target = auto() * (1 - .7 * hover);
+        vel += (target - vel) * (1 - Math.exp(-2.2 * dt));
+        off += vel * dt;
+      }
+      cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cx.clearRect(0, 0, W, cv.height / dpr);
+      var crossing = -1, prog = 0;
+      for (var i = 0; i < N; i++) {
+        var x = mod(off + i * span + span, period) - span;
+        var cut = Math.max(0, Math.min(cw, Lx - x));
+        var it = items[i], cd = codes[i];
+        it.style.transform = cd.style.transform = "translate3d(" + x.toFixed(1) + "px,0,0)";
+        it.style.clipPath = cut > 0 ? "inset(0 0 0 " + cut.toFixed(1) + "px)" : "";
+        var m = cut > 0 ? "linear-gradient(90deg, transparent " + cut.toFixed(1) + "px, #000 " + (cut + 26).toFixed(1) + "px)" : "";
+        it.style.webkitMaskImage = it.style.maskImage = m;
+        cd.style.visibility = cut > 0 ? "visible" : "hidden";
+        cd.style.clipPath = "inset(0 " + (cw - cut).toFixed(1) + "px 0 0)";
+        if (cut > 0 && cut < cw) { crossing = i % half; prog = 1 - cut / cw; drawFx(i, x, cut, t); }
+      }
+      if (crossing > -1) {
+        if (crossing !== current) { current = crossing; shown = prog * 100; nEl.textContent = String(crossing + 1).padStart(2, "0"); }
+        shown += (prog * 100 - shown) * Math.min(1, dt * 14);
+        pEl.textContent = Math.round(shown) + "% clear";
+      }
+      // sparks
+      for (var k = sparks.length - 1; k >= 0; k--) {
+        var s = sparks[k]; s.l -= dt; if (s.l <= 0) { sparks.splice(k, 1); continue; }
+        s.x += s.vx * dt; s.y += s.vy * dt;
+        cx.globalAlpha = Math.min(1, s.l * 2.2); cx.fillStyle = s.c; cx.fillRect(s.x, s.y, s.s, s.s);
+      }
+      cx.globalAlpha = 1;
+    };
+    var drawFx = function (i, x, cut, t) {
+      if (x + cw <= Lx) return;
+      var w = Math.min(150, x + cw - Lx);
+      var g = cx.createLinearGradient(Lx, 0, Lx + 150, 0);
+      g.addColorStop(0, "rgba(215,25,33,.32)"); g.addColorStop(1, "rgba(215,25,33,0)");
+      cx.fillStyle = g; cx.fillRect(Lx, top, w, ch);
+      var R = .3 * cw, cell = 3, rows = Math.ceil(ch / cell), g0 = Math.floor(cut / cell), g1 = Math.ceil(Math.min(cw, cut + R) / cell);
+      var tw = reduce ? 0 : Math.floor(t * 9);
+      for (var gx = g0; gx < g1; gx++) {
+        var sx = x + gx * cell, d = sx - Lx; if (d < 0) continue;
+        var p = Math.pow(1 - d / R, 1.7); if (p <= 0) continue;
+        for (var row = -5; row < rows + 5; row++) {
+          var inside = row >= 0 && row < rows;
+          var lim = inside ? p * .92 : p * .16 * (1 - (row < 0 ? -row : row - rows) / 5);
+          if (hash(gx, row, i) >= lim) continue;
+          if (!reduce && hash(gx, row, tw + 97) < .22) continue;
+          var h2 = hash(row, gx, i + 31);
+          var c = d < 10 ? PAL[4 + Math.floor(h2 * 3)] : PAL[Math.floor(h2 * h2 * 7)];
+          var sz = 1.1 + h2 * 1.7, jx = reduce ? 0 : (hash(gx, row, tw) - .5) * 1.6, jy = reduce ? 0 : (hash(row, gx, tw) - .5) * 1.6;
+          cx.fillStyle = c; cx.fillRect(sx + jx, top + row * cell + jy, sz, sz);
+        }
+      }
+      if (!reduce) for (var n = 0; n < 3; n++) if (Math.random() < .7) sparks.push({ x: Lx + Math.random() * 30, y: top - 10 + Math.random() * (ch + 20), vx: -30 + Math.random() * 70 + vel * .6, vy: (Math.random() - .5) * 50, s: .8 + Math.random() * 1.8, c: PAL[Math.floor(Math.random() * 7)], l: .3 + Math.random() * .8 });
+    };
+    var last = 0;
+    var loop = function (now) {
+      var dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now;
+      if (visible) frame(now / 1000, dt);
+      requestAnimationFrame(loop);
+    };
+    measure(); frame(0, 0);
+    addEventListener("resize", function () { var o = off; measure(); off = o; });
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }, { rootMargin: "100px" }).observe(belt);
+    belt.addEventListener("pointerenter", function () { hovering = true; });
+    belt.addEventListener("pointerleave", function () { hovering = false; });
+    belt.addEventListener("pointerdown", function (e) {
+      if (e.button !== 0) return;
+      dragging = true; moved = 0; lastX = e.clientX; lastT = performance.now(); vel = 0;
+    });
+    addEventListener("pointermove", function (e) {
+      if (!dragging) return;
+      var dx = e.clientX - lastX, now = performance.now();
+      if (Math.abs(dx) > 0 && !belt.classList.contains("is-drag")) { moved += Math.abs(dx); if (moved > 4) { belt.classList.add("is-drag"); try { belt.setPointerCapture(e.pointerId); } catch (_) {} } }
+      off += dx; vel = dx / Math.max(8, now - lastT) * 1000 * .8 + vel * .2;
+      lastX = e.clientX; lastT = now;
+    });
+    var up = function () { if (!dragging) return; dragging = false; setTimeout(function () { belt.classList.remove("is-drag"); }, 0); };
+    addEventListener("pointerup", up); addEventListener("pointercancel", up);
+    belt.addEventListener("click", function (e) { if (moved > 4) { e.preventDefault(); e.stopPropagation(); } }, true);
+    belt.addEventListener("dragstart", function (e) { e.preventDefault(); });
+    belt.addEventListener("wheel", function (e) { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { vel += -e.deltaX * 6; e.preventDefault(); } }, { passive: false });
+    // Keyboard: bring a focused card fully past the line.
+    items.forEach(function (it, i) {
+      it.addEventListener("focusin", function () { hovering = true; var x = mod(off + i * span + span, period) - span; off += (Lx + 24) - x; vel = 0; });
+      it.addEventListener("focusout", function () { hovering = false; });
+    });
+    requestAnimationFrame(loop);
+  })();
+
+
+  // Brain in the home hero: a big brain built from hundreds of tiny outlined
+  // triangles, packed densest along its rim and folds. Near the pointer the
+  // triangles swell and light up; hovering spreads the whole brain outward.
+  (function () {
+    var host = document.querySelector("[data-brain]");
+    if (!host) return;
+    var cv = host.querySelector("canvas"), cx = cv.getContext("2d");
+    if (!cx) return;
+    var zone = host.closest(".hero") || host;
+    var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var css = function (n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); };
+    var W, H, dpr, pts = [], mx = -1e4, my = -1e4, over = false, spread = 0, visible = true, bx, by, bw, bh;
+    var ink, red, mute, holes = [];
+    var copy = zone.querySelectorAll(".hero h1, .hero-side .lede, .hero-side .btn, .hero-side .note, .hero .proof");
+    var colours = function () { ink = css("--text") || "#0b0b0c"; red = css("--dot-red") || "#d71921"; mute = css("--text-subtle") || "#66666d"; };
+    var rnd = function (a, b) { return a + Math.random() * (b - a); };
+    var build = function () {
+      var r = cv.getBoundingClientRect();
+      dpr = Math.min(2, devicePixelRatio || 1);
+      W = r.width; H = r.height; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      var cr = cv.getBoundingClientRect(); holes = [].map.call(copy, function (el) { var q = el.getBoundingClientRect(); return [q.left - cr.left - 10, q.top - cr.top - 8, q.width + 20, q.height + 16]; });
+      bw = Math.min(W * .9, H * 1.18); bh = bw / 1.18; bx = (W - bw) / 2; by = (H - bh) / 2;
+      // Silhouette (side view: cerebrum, cerebellum, stem) and folds on a small mask.
+      var gw = 220, gh = Math.round(220 / 1.18);
+      var o = document.createElement("canvas"); o.width = gw; o.height = gh; var c = o.getContext("2d");
+      var e = function (x, y, rx, ry, rot) { c.beginPath(); c.ellipse(x * gw, y * gh, rx * gw, ry * gh, rot || 0, 0, 6.2832); c.fill(); };
+      c.fillStyle = "#f00";
+      e(.48, .4, .42, .3); e(.26, .44, .21, .25, -.35); e(.7, .37, .27, .27, .25); e(.48, .2, .32, .16); e(.42, .58, .25, .11, -.08);
+      c.fillStyle = "#0f0"; e(.72, .66, .17, .11, .1);
+      c.fillStyle = "#00f"; c.beginPath(); c.moveTo(.54 * gw, .62 * gh); c.lineTo(.63 * gw, .62 * gh); c.lineTo(.61 * gw, .9 * gh); c.lineTo(.56 * gw, .9 * gh); c.closePath(); c.fill();
+      var silhouette = c.getImageData(0, 0, gw, gh).data;
+      c.strokeStyle = "#ff0"; c.lineWidth = 1.6; c.lineCap = "round";
+      var wave = function (y0, amp, freq, ph, x0, x1) { c.beginPath(); for (var x = x0; x <= x1; x += .005) { var y = y0 + Math.sin(x * freq + ph) * amp; x === x0 ? c.moveTo(x * gw, y * gh) : c.lineTo(x * gw, y * gh); } c.stroke(); };
+      wave(.15, .03, 30, 0, .3, .72); wave(.25, .045, 24, 1.4, .1, .9); wave(.36, .05, 22, 2.2, .06, .93); wave(.47, .045, 20, .6, .08, .9); wave(.57, .035, 26, 2.9, .2, .5);
+      c.beginPath(); c.moveTo(.44 * gw, .05 * gh); c.bezierCurveTo(.5 * gw, .26 * gh, .38 * gw, .42 * gh, .46 * gw, .62 * gh); c.stroke();
+      wave(.67, .015, 40, 0, .58, .84); wave(.74, .015, 40, 1.5, .58, .84);
+      var full = c.getImageData(0, 0, gw, gh).data;
+      var inside = function (x, y) { x = Math.round(x); y = Math.round(y); return x >= 0 && y >= 0 && x < gw && y < gh && silhouette[(y * gw + x) * 4 + 3] > 128; };
+      var isFold = function (x, y) { var k = (Math.round(y) * gw + Math.round(x)) * 4; return full[k] > 200 && full[k + 1] > 200; };
+      // Edge weight: how many of 12 probes a few px away fall outside the silhouette.
+      var edge = function (x, y) { var n = 0; for (var a = 0; a < 12; a++) { var t = a / 12 * 6.2832; if (!inside(x + Math.cos(t) * 5, y + Math.sin(t) * 5)) n++; } return n / 12; };
+      pts = [];
+      var target = Math.round(Math.min(2600, Math.max(900, bw * bh / 95)));
+      var tries = 0;
+      while (pts.length < target && tries < target * 30) {
+        tries++;
+        var x = Math.random() * gw, y = Math.random() * gh;
+        if (!inside(x, y)) continue;
+        var ed = edge(x, y), fold = isFold(x, y);
+        var keep = .16 + ed * 1.6 + (fold ? .7 : 0);
+        if (Math.random() > keep) continue;
+        var region = silhouette[(Math.round(y) * gw + Math.round(x)) * 4 + 1] > 200 ? 1 : silhouette[(Math.round(y) * gw + Math.round(x)) * 4 + 2] > 200 ? 2 : 0;
+        var hx = bx + x / gw * bw, hy = by + y / gh * bh;
+        var rim = ed > .15;
+        pts.push({ hx: hx, hy: hy, x: hx, y: hy, vx: 0, vy: 0, s: rnd(2.2, rim ? 5.4 : 4.4), a: Math.random() * 6.2832, va: rnd(-.6, .6), rim: rim, fold: fold, region: region, k: Math.random(), heat: 0,
+          tone: rim ? (Math.random() < .42 ? 2 : Math.random() < .5 ? 1 : 0) : fold ? (Math.random() < .25 ? 2 : 0) : (Math.random() < .12 ? 2 : Math.random() < .5 ? 1 : 0) });
+      }
+    };
+    var tri = function (x, y, s, a) {
+      cx.moveTo(x + Math.cos(a) * s, y + Math.sin(a) * s);
+      cx.lineTo(x + Math.cos(a + 2.094) * s, y + Math.sin(a + 2.094) * s);
+      cx.lineTo(x + Math.cos(a + 4.189) * s, y + Math.sin(a + 4.189) * s);
+      cx.closePath();
+    };
+    var draw = function (t, dt) {
+      spread += ((over ? 1 : 0) - spread) * Math.min(1, dt * (over ? 2.6 : 1.4));
+      var ccx = bx + bw * .48, ccy = by + bh * .42;
+      cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, W, H);
+      var groups = [[], [], [], []]; // ink, mute, red, hot
+      for (var i = 0; i < pts.length; i++) {
+        var p = pts[i];
+        var dx = p.hx - ccx, dy = p.hy - ccy, dl = Math.hypot(dx, dy) || 1;
+        var push = spread * (10 + p.k * 46) * (reduce ? .3 : 1);
+        var breathe = reduce ? 0 : Math.sin(t * 1.3 + p.k * 6.28) * 1.4;
+        var tx = p.hx + dx / dl * (push + breathe), ty = p.hy + dy / dl * (push + breathe);
+        var qx = p.x - mx, qy = p.y - my, qd = Math.sqrt(qx * qx + qy * qy);
+        var near = qd < 130 ? 1 - qd / 130 : 0;
+        if (near > 0 && !reduce) { p.vx += qx / (qd || 1) * near * 520 * dt; p.vy += qy / (qd || 1) * near * 520 * dt; }
+        p.vx += (tx - p.x) * 32 * dt; p.vy += (ty - p.y) * 32 * dt;
+        var damp = Math.pow(.002, dt); p.vx *= damp; p.vy *= damp;
+        p.x += p.vx * dt; p.y += p.vy * dt;
+        if (!reduce) p.a += p.va * dt * (1 + near * 4);
+        p.heat += (near - p.heat) * Math.min(1, dt * 6);
+        var g = p.heat > .35 ? 3 : p.tone;
+        groups[g].push(p);
+      }
+      cx.lineJoin = "round";
+      var paint = function (list, colour, alpha, width) {
+        if (!list.length) return;
+        cx.strokeStyle = colour; cx.globalAlpha = alpha; cx.lineWidth = width; cx.beginPath();
+        for (var j = 0; j < list.length; j++) { var q = list[j]; tri(q.x, q.y, q.s * (1 + q.heat * 1.4), q.a); }
+        cx.stroke();
+      };
+      paint(groups[1], mute, .55, 1);
+      paint(groups[0], ink, .62, 1);
+      paint(groups[2], red, .85, 1.1);
+      paint(groups[3], ink, 1, 1.3);
+      // a few hot ones in red, so the pointer leaves a glowing trail
+      var hot = groups[3].filter(function (q) { return q.k < .35; });
+      paint(hot, red, 1, 1.4);
+      // Keep the copy readable: knock most of the brain out from behind text.
+      if (holes.length) {
+        cx.globalCompositeOperation = "destination-out"; cx.globalAlpha = .82; cx.fillStyle = "#000";
+        for (var h = 0; h < holes.length; h++) { var b = holes[h]; cx.beginPath(); if (cx.roundRect) cx.roundRect(b[0], b[1], b[2], b[3], 10); else cx.rect(b[0], b[1], b[2], b[3]); cx.fill(); }
+        cx.globalCompositeOperation = "source-over";
+      }
+      cx.globalAlpha = 1;
+    };
+    colours(); build();
+    var last = 0;
+    var loop = function (now) { var dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now; if (visible) draw(now / 1000, dt); requestAnimationFrame(loop); };
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(host);
+    var move = function (e) {
+      var r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top;
+      var inBrain = mx > bx && mx < bx + bw && my > by && my < by + bh;
+      if (inBrain !== over) { over = inBrain; host.classList.toggle("is-on", over); }
+    };
+    zone.addEventListener("pointermove", move);
+    zone.addEventListener("pointerdown", move);
+    zone.addEventListener("pointerleave", function () { over = false; host.classList.remove("is-on"); mx = my = -1e4; });
+    addEventListener("resize", function () { build(); });
+    new MutationObserver(colours).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    matchMedia("(prefers-color-scheme: dark)").addEventListener("change", colours);
+    requestAnimationFrame(loop);
+  })();
+
+
+  // Contact brief form: compose a tidy email in the visitor's own mail app.
+  (function () {
+    var form = document.querySelector("[data-brief-form]");
+    if (!form) return;
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var what = form.querySelector("#bf-what").value.trim();
+      var more = form.querySelector("#bf-more").value.trim();
+      var role = form.querySelector("input[name=role]").checked;
+      var subject = (role ? "Full-time role: " : "Project: ") + what;
+      var body = "Hi Ganesh,\n\n" + (more || "What we're building: " + what) + "\n\nThanks,";
+      location.href = form.getAttribute("action") + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    });
+  })();
+
 })();
