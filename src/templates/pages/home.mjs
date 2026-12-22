@@ -37,6 +37,7 @@ export function homePage(studies) {
   const body = `
 <section class="hero hero--home">
   <canvas class="hero-ink" data-ink aria-hidden="true"></canvas>
+  <div class="brain" data-brain aria-hidden="true"><canvas></canvas><span class="brain-hint">hover the brain</span></div>
   <div class="container">
     <div class="hero-grid">
       <div class="stack stack--lg">

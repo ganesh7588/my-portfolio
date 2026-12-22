@@ -1189,3 +1189,21 @@ a:hover .sticker, .sticker:hover { transform: rotate(3deg) scale(1.06); }
   .js .belt-wrap.is-live .belt-badge { transform: translateX(-14%); align-items: flex-start; }
 }
 @media (prefers-reduced-motion: reduce) { .belt-hint span::after { content: ""; } }
+
+/* ---------- Triangle brain (home hero) ----------
+   A big brain made of tiny outlined triangles sits behind the right column.
+   The pointer makes nearby triangles swell and glow; hovering spreads it out. */
+.brain { position: relative; height: 260px; margin: calc(-1 * clamp(24px, 6vw, 64px)) 0 var(--s-3); pointer-events: none; }
+.brain canvas { position: absolute; inset: -30px; width: calc(100% + 60px); height: calc(100% + 60px); display: block; }
+.brain-hint { position: absolute; left: 0; bottom: -4px; font-family: var(--font-mono); font-size: var(--fs-xs); letter-spacing: .1em; text-transform: uppercase; color: var(--text-subtle); display: inline-flex; align-items: center; gap: .6em; transition: opacity var(--t-normal); }
+.brain-hint::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--dot-red); animation: rec 2.4s steps(1) infinite; }
+.brain.is-on .brain-hint { opacity: 0; }
+html:not(.js) .brain { display: none; }
+@media (max-width: 900px) { .brain-hint { display: none; } }
+@media (min-width: 901px) {
+  .brain { position: absolute; top: 0; bottom: 0; right: 0; width: 50%; height: auto; margin: 0; z-index: 0; }
+  .brain canvas { inset: 0; width: 100%; height: 100%; }
+  .brain-hint { left: auto; right: calc(var(--gutter) + 8px); bottom: clamp(24px, 3vw, 40px); }
+  .hero--home .container { position: relative; z-index: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .brain-hint::before { animation: none; } }

@@ -932,4 +932,131 @@
     requestAnimationFrame(loop);
   })();
 
+
+  // Brain in the home hero: a big brain built from hundreds of tiny outlined
+  // triangles, packed densest along its rim and folds. Near the pointer the
+  // triangles swell and light up; hovering spreads the whole brain outward.
+  (function () {
+    var host = document.querySelector("[data-brain]");
+    if (!host) return;
+    var cv = host.querySelector("canvas"), cx = cv.getContext("2d");
+    if (!cx) return;
+    var zone = host.closest(".hero") || host;
+    var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var css = function (n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); };
+    var W, H, dpr, pts = [], mx = -1e4, my = -1e4, over = false, spread = 0, visible = true, bx, by, bw, bh;
+    var ink, red, mute, holes = [];
+    var copy = zone.querySelectorAll(".hero h1, .hero-side .lede, .hero-side .btn, .hero-side .note, .hero .proof");
+    var colours = function () { ink = css("--text") || "#0b0b0c"; red = css("--dot-red") || "#d71921"; mute = css("--text-subtle") || "#66666d"; };
+    var rnd = function (a, b) { return a + Math.random() * (b - a); };
+    var build = function () {
+      var r = cv.getBoundingClientRect();
+      dpr = Math.min(2, devicePixelRatio || 1);
+      W = r.width; H = r.height; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      var cr = cv.getBoundingClientRect(); holes = [].map.call(copy, function (el) { var q = el.getBoundingClientRect(); return [q.left - cr.left - 10, q.top - cr.top - 8, q.width + 20, q.height + 16]; });
+      bw = Math.min(W * .9, H * 1.18); bh = bw / 1.18; bx = (W - bw) / 2; by = (H - bh) / 2;
+      // Silhouette (side view: cerebrum, cerebellum, stem) and folds on a small mask.
+      var gw = 220, gh = Math.round(220 / 1.18);
+      var o = document.createElement("canvas"); o.width = gw; o.height = gh; var c = o.getContext("2d");
+      var e = function (x, y, rx, ry, rot) { c.beginPath(); c.ellipse(x * gw, y * gh, rx * gw, ry * gh, rot || 0, 0, 6.2832); c.fill(); };
+      c.fillStyle = "#f00";
+      e(.48, .4, .42, .3); e(.26, .44, .21, .25, -.35); e(.7, .37, .27, .27, .25); e(.48, .2, .32, .16); e(.42, .58, .25, .11, -.08);
+      c.fillStyle = "#0f0"; e(.72, .66, .17, .11, .1);
+      c.fillStyle = "#00f"; c.beginPath(); c.moveTo(.54 * gw, .62 * gh); c.lineTo(.63 * gw, .62 * gh); c.lineTo(.61 * gw, .9 * gh); c.lineTo(.56 * gw, .9 * gh); c.closePath(); c.fill();
+      var silhouette = c.getImageData(0, 0, gw, gh).data;
+      c.strokeStyle = "#ff0"; c.lineWidth = 1.6; c.lineCap = "round";
+      var wave = function (y0, amp, freq, ph, x0, x1) { c.beginPath(); for (var x = x0; x <= x1; x += .005) { var y = y0 + Math.sin(x * freq + ph) * amp; x === x0 ? c.moveTo(x * gw, y * gh) : c.lineTo(x * gw, y * gh); } c.stroke(); };
+      wave(.15, .03, 30, 0, .3, .72); wave(.25, .045, 24, 1.4, .1, .9); wave(.36, .05, 22, 2.2, .06, .93); wave(.47, .045, 20, .6, .08, .9); wave(.57, .035, 26, 2.9, .2, .5);
+      c.beginPath(); c.moveTo(.44 * gw, .05 * gh); c.bezierCurveTo(.5 * gw, .26 * gh, .38 * gw, .42 * gh, .46 * gw, .62 * gh); c.stroke();
+      wave(.67, .015, 40, 0, .58, .84); wave(.74, .015, 40, 1.5, .58, .84);
+      var full = c.getImageData(0, 0, gw, gh).data;
+      var inside = function (x, y) { x = Math.round(x); y = Math.round(y); return x >= 0 && y >= 0 && x < gw && y < gh && silhouette[(y * gw + x) * 4 + 3] > 128; };
+      var isFold = function (x, y) { var k = (Math.round(y) * gw + Math.round(x)) * 4; return full[k] > 200 && full[k + 1] > 200; };
+      // Edge weight: how many of 12 probes a few px away fall outside the silhouette.
+      var edge = function (x, y) { var n = 0; for (var a = 0; a < 12; a++) { var t = a / 12 * 6.2832; if (!inside(x + Math.cos(t) * 5, y + Math.sin(t) * 5)) n++; } return n / 12; };
+      pts = [];
+      var target = Math.round(Math.min(2600, Math.max(900, bw * bh / 95)));
+      var tries = 0;
+      while (pts.length < target && tries < target * 30) {
+        tries++;
+        var x = Math.random() * gw, y = Math.random() * gh;
+        if (!inside(x, y)) continue;
+        var ed = edge(x, y), fold = isFold(x, y);
+        var keep = .16 + ed * 1.6 + (fold ? .7 : 0);
+        if (Math.random() > keep) continue;
+        var region = silhouette[(Math.round(y) * gw + Math.round(x)) * 4 + 1] > 200 ? 1 : silhouette[(Math.round(y) * gw + Math.round(x)) * 4 + 2] > 200 ? 2 : 0;
+        var hx = bx + x / gw * bw, hy = by + y / gh * bh;
+        var rim = ed > .15;
+        pts.push({ hx: hx, hy: hy, x: hx, y: hy, vx: 0, vy: 0, s: rnd(2.2, rim ? 5.4 : 4.4), a: Math.random() * 6.2832, va: rnd(-.6, .6), rim: rim, fold: fold, region: region, k: Math.random(), heat: 0,
+          tone: rim ? (Math.random() < .42 ? 2 : Math.random() < .5 ? 1 : 0) : fold ? (Math.random() < .25 ? 2 : 0) : (Math.random() < .12 ? 2 : Math.random() < .5 ? 1 : 0) });
+      }
+    };
+    var tri = function (x, y, s, a) {
+      cx.moveTo(x + Math.cos(a) * s, y + Math.sin(a) * s);
+      cx.lineTo(x + Math.cos(a + 2.094) * s, y + Math.sin(a + 2.094) * s);
+      cx.lineTo(x + Math.cos(a + 4.189) * s, y + Math.sin(a + 4.189) * s);
+      cx.closePath();
+    };
+    var draw = function (t, dt) {
+      spread += ((over ? 1 : 0) - spread) * Math.min(1, dt * (over ? 2.6 : 1.4));
+      var ccx = bx + bw * .48, ccy = by + bh * .42;
+      cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, W, H);
+      var groups = [[], [], [], []]; // ink, mute, red, hot
+      for (var i = 0; i < pts.length; i++) {
+        var p = pts[i];
+        var dx = p.hx - ccx, dy = p.hy - ccy, dl = Math.hypot(dx, dy) || 1;
+        var push = spread * (10 + p.k * 46) * (reduce ? .3 : 1);
+        var breathe = reduce ? 0 : Math.sin(t * 1.3 + p.k * 6.28) * 1.4;
+        var tx = p.hx + dx / dl * (push + breathe), ty = p.hy + dy / dl * (push + breathe);
+        var qx = p.x - mx, qy = p.y - my, qd = Math.sqrt(qx * qx + qy * qy);
+        var near = qd < 130 ? 1 - qd / 130 : 0;
+        if (near > 0 && !reduce) { p.vx += qx / (qd || 1) * near * 520 * dt; p.vy += qy / (qd || 1) * near * 520 * dt; }
+        p.vx += (tx - p.x) * 32 * dt; p.vy += (ty - p.y) * 32 * dt;
+        var damp = Math.pow(.002, dt); p.vx *= damp; p.vy *= damp;
+        p.x += p.vx * dt; p.y += p.vy * dt;
+        if (!reduce) p.a += p.va * dt * (1 + near * 4);
+        p.heat += (near - p.heat) * Math.min(1, dt * 6);
+        var g = p.heat > .35 ? 3 : p.tone;
+        groups[g].push(p);
+      }
+      cx.lineJoin = "round";
+      var paint = function (list, colour, alpha, width) {
+        if (!list.length) return;
+        cx.strokeStyle = colour; cx.globalAlpha = alpha; cx.lineWidth = width; cx.beginPath();
+        for (var j = 0; j < list.length; j++) { var q = list[j]; tri(q.x, q.y, q.s * (1 + q.heat * 1.4), q.a); }
+        cx.stroke();
+      };
+      paint(groups[1], mute, .55, 1);
+      paint(groups[0], ink, .62, 1);
+      paint(groups[2], red, .85, 1.1);
+      paint(groups[3], ink, 1, 1.3);
+      // a few hot ones in red, so the pointer leaves a glowing trail
+      var hot = groups[3].filter(function (q) { return q.k < .35; });
+      paint(hot, red, 1, 1.4);
+      // Keep the copy readable: knock most of the brain out from behind text.
+      if (holes.length) {
+        cx.globalCompositeOperation = "destination-out"; cx.globalAlpha = .82; cx.fillStyle = "#000";
+        for (var h = 0; h < holes.length; h++) { var b = holes[h]; cx.beginPath(); if (cx.roundRect) cx.roundRect(b[0], b[1], b[2], b[3], 10); else cx.rect(b[0], b[1], b[2], b[3]); cx.fill(); }
+        cx.globalCompositeOperation = "source-over";
+      }
+      cx.globalAlpha = 1;
+    };
+    colours(); build();
+    var last = 0;
+    var loop = function (now) { var dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now; if (visible) draw(now / 1000, dt); requestAnimationFrame(loop); };
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(host);
+    var move = function (e) {
+      var r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top;
+      var inBrain = mx > bx && mx < bx + bw && my > by && my < by + bh;
+      if (inBrain !== over) { over = inBrain; host.classList.toggle("is-on", over); }
+    };
+    zone.addEventListener("pointermove", move);
+    zone.addEventListener("pointerdown", move);
+    zone.addEventListener("pointerleave", function () { over = false; host.classList.remove("is-on"); mx = my = -1e4; });
+    addEventListener("resize", function () { build(); });
+    new MutationObserver(colours).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    matchMedia("(prefers-color-scheme: dark)").addEventListener("change", colours);
+    requestAnimationFrame(loop);
+  })();
+
 })();
