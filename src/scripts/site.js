@@ -356,7 +356,7 @@
 
     var burst = function (b) {
       if (reduce) return;
-      var colors = ["#ff9a62", "#1b36ff", "#c2410c", "#93a2ff", "#1f6b3f"];
+      var colors = ["#d71921", "#0b0b0c", "#ff5a5f", "#8a8a90", "#d71921"];
       for (var i = 0; i < 10; i++) {
         var p = document.createElement("span");
         p.className = "react-burst";
@@ -399,8 +399,8 @@
 
   // Design-system token demo.
   var themes = {
-    light: { "--d-bg": "#f6f6f2", "--d-surface": "#ffffff", "--d-ink": "#111111", "--d-muted": "#5c5c63", "--d-line": "#e3e3dc", "--d-accent": "#1b36ff", "--d-accent-ink": "#ffffff" },
-    dark: { "--d-bg": "#0f1014", "--d-surface": "#181a20", "--d-ink": "#f1f1ee", "--d-muted": "#a9a9b3", "--d-line": "#2c2e36", "--d-accent": "#93a2ff", "--d-accent-ink": "#0b0b0c" },
+    light: { "--d-bg": "#f6f6f2", "--d-surface": "#ffffff", "--d-ink": "#111111", "--d-muted": "#5c5c63", "--d-line": "#e3e3dc", "--d-accent": "#d71921", "--d-accent-ink": "#ffffff" },
+    dark: { "--d-bg": "#0f1014", "--d-surface": "#181a20", "--d-ink": "#f1f1ee", "--d-muted": "#a9a9b3", "--d-line": "#2c2e36", "--d-accent": "#ff5a5f", "--d-accent-ink": "#0b0b0c" },
     partner: { "--d-bg": "#f3f7f4", "--d-surface": "#ffffff", "--d-ink": "#10261b", "--d-muted": "#4a5e53", "--d-line": "#d7e3db", "--d-accent": "#0f7a4a", "--d-accent-ink": "#ffffff" },
   };
   document.querySelectorAll("[data-demo]").forEach(function (demo) {
@@ -470,7 +470,7 @@
   var ink = document.querySelector("[data-ink]");
   if (ink && ink.getContext) {
     var ctx = ink.getContext("2d"), W = 0, H = 0, px = .7, py = .3, tx = .7, ty = .3, t0 = performance.now(), running = true;
-    var cols = function () { return ["--tint-peach", "--tint-lilac", "--tint-mint", "--tint-butter", "--tint-sky"].map(css); };
+    var cols = function () { return ["--blob-1", "--blob-2", "--blob-3", "--blob-4", "--blob-5"].map(css); };
     var palette = cols();
     var size = function () { var r = ink.getBoundingClientRect(); W = ink.width = Math.max(1, r.width / 3); H = ink.height = Math.max(1, r.height / 3); };
     var blobs = [[.72, .28, .34, 0], [.88, .62, .3, 1.7], [.55, .7, .26, 3.1], [.2, .2, .22, 4.4], [.95, .15, .2, 5.6]];
@@ -594,8 +594,8 @@
     return a ? a === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
   };
   var palettes = {
-    light: { skyTop: "#eef2ff", skyMid: "#f6e8f2", skyLow: "#ffd9c7", sun: "#f6a25a", sunHi: "#ffc978", far: "#c9c3ef", mid: "#9d93dd", near: "#6f66c4", tree: "#2f746c", treeHi: "#3f8f7f", lake: "#dfe2f6", ground: "#eef0fa", cloud: "#ffffff", bird: "#5b5680", lantern: ["#e3572b", "#f6a03a", "#ffd36b"] },
-    dark: { skyTop: "#0b0d1e", skyMid: "#1a1838", skyLow: "#3a2a55", sun: "#efe3bf", sunHi: "#fff6d8", far: "#3d3672", mid: "#2b275c", near: "#1e1b45", tree: "#0f2d2c", treeHi: "#16403b", lake: "#141532", ground: "#0e0f1c", cloud: "#3a3868", bird: "#a7a3d6", lantern: ["#ff6a3d", "#ffac4d", "#ffe08a"] },
+    light: { skyTop: "#f4f4f2", skyMid: "#ececea", skyLow: "#e0e0dd", sun: "#d71921", sunHi: "#ff5a5f", far: "#c6c6c3", mid: "#9a9a98", near: "#5e5e60", tree: "#1c1c1e", treeHi: "#3a3a3d", lake: "#e2e2df", ground: "#efefed", cloud: "#ffffff", bird: "#3a3a3d", lantern: ["#d71921", "#ff5a5f", "#ffffff"] },
+    dark: { skyTop: "#050506", skyMid: "#0c0c0e", skyLow: "#18181b", sun: "#f1f1ee", sunHi: "#ffffff", far: "#2e2e33", mid: "#222226", near: "#161619", tree: "#0a0a0b", treeHi: "#1c1c1f", lake: "#101012", ground: "#0a0a0b", cloud: "#26262a", bird: "#8a8a90", lantern: ["#d71921", "#ff5a5f", "#ffd2d2"] },
   };
 
   function build() {

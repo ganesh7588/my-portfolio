@@ -123,8 +123,8 @@ const collections = [
   { name: "Themes", rows: [
     ["background", "paper", "#fcfcfa"], ["foreground", "ink", "#0b0b0c"], ["surface", "paper-raised", "#ffffff"],
     ["surface-muted", "paper-sunken", "#f1f1ec"], ["text-muted", "ink-muted", "#4f4f55"], ["text-subtle", "ink-subtle", "#66666d"],
-    ["border", "line", "#e2e2dc"], ["border-strong", "line-strong", "#c9c9c0"], ["accent", "signal", "#1b36ff"],
-    ["accent-wash", "signal-wash", "#eceefe"], ["label", "flare", "#c2410c"],
+    ["border", "line", "#e2e2dc"], ["border-strong", "line-strong", "#c9c9c0"], ["accent", "signal", "#d71921"],
+    ["accent-wash", "signal-wash", "#fbeaea"], ["label", "flare", "#4f4f55"],
   ] },
   { name: "Typography", rows: [
     ["font-display", "Newsreader"], ["font-sans", "Inter"], ["font-mono", "ui-monospace"],
@@ -169,7 +169,7 @@ export const isoCollage = () => {
       <div class="iso-row"><span>INS-2033 · Exterior</span><span class="iso-pill">In review</span></div>
     </div>
     <div class="iso-card" style="--z:2"><span class="iso-label">Surfaces on one library</span><strong class="iso-kpi">6</strong><div class="iso-seg"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-    <div class="iso-card" style="--z:0"><span class="iso-label">Tokens</span><div class="iso-swatches"><i style="background:#0b0b0c"></i><i style="background:#1b36ff"></i><i style="background:#c2410c"></i><i style="background:#eceefe"></i><i style="background:#f1f1ec"></i></div><span class="iso-sub">Light · Dark · Partner</span></div>
+    <div class="iso-card" style="--z:0"><span class="iso-label">Tokens</span><div class="iso-swatches"><i style="background:#0b0b0c"></i><i style="background:#d71921"></i><i style="background:#4f4f55"></i><i style="background:#fbeaea"></i><i style="background:#f1f1ec"></i></div><span class="iso-sub">Light · Dark · Partner</span></div>
     <div class="iso-card" style="--z:1"><span class="iso-label">Phase 1 scope</span><div class="iso-row"><span>Charges up front</span><span class="iso-check"></span></div><div class="iso-row"><span>Family cards</span><span class="iso-check"></span></div><div class="iso-row"><span>Two onboarding paths</span><span class="iso-check"></span></div></div>
     <div class="iso-card iso-card--wide" style="--z:2"><span class="iso-label">Inspection journey</span><div class="iso-steps"><span class="is-done">Verify</span><span class="is-done">Profile</span><span class="is-done">Interior</span><span class="is-now">Exterior</span><span>Utilities</span><span>Quality check</span></div></div>
   </div>
