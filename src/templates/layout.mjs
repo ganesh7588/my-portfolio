@@ -80,8 +80,7 @@ export function page({ path, title, description, body, section, ogImage }) {
 <main id="main">
 ${body}
 </main>
-<footer class="site-footer" data-particles>
-  <canvas class="footer-canvas" aria-hidden="true"></canvas>
+<footer class="site-footer">
   <div class="container footer-inner">
     <p class="footer-word" aria-hidden="true">Ganesh Gaikhe</p>
     <div class="footer-grid">
@@ -125,15 +124,22 @@ ${body}
 
 /** Shared CTA band at the bottom of most pages. */
 export function ctaBand(root, { eyebrow = "Let’s make something", title = "Building a money product that has to land? Let’s make it lovely together.", body = profile.responseTime } = {}) {
-  return `<section class="section--band cta-band">
-  <div class="container stack stack--lg">
-    <p class="eyebrow">${esc(eyebrow)}</p>
-    <h2 class="type-h" data-type><span class="visually-hidden">${esc(title)}</span><span class="type-ghost" aria-hidden="true">${esc(title)}</span><span class="type-live" aria-hidden="true"></span></h2>
-    <p class="max-60">${esc(body)}</p>
-    <div class="btn-row">
-      <a class="btn btn--primary" href="${root}contact/">Say hello</a>
-      <a class="btn btn--secondary" href="${root}freelance/">Ways to work together</a>
+  return `<section class="cta-scene" data-scene aria-labelledby="cta-h">
+  <canvas class="scene-canvas" aria-hidden="true"></canvas>
+  <div class="container cta-scene-inner">
+    <p class="eyebrow eyebrow--accent">${esc(eyebrow)}</p>
+    <h2 id="cta-h" class="type-h" data-type><span class="visually-hidden">${esc(title)}</span><span class="type-ghost" aria-hidden="true">${esc(title)}</span><span class="type-live" aria-hidden="true"></span></h2>
+    <p class="cta-body">${esc(body)}</p>
+    <div class="mail-pill">
+      <a href="mailto:${esc(profile.email)}">${esc(profile.email)}</a>
+      <button type="button" class="mail-copy" data-copy="${esc(profile.email)}">Copy</button>
     </div>
+    <div class="cta-links">
+      <a class="pill-link" href="${esc(profile.links.linkedin)}" rel="me noopener">LinkedIn ↗</a>
+      <a class="pill-link" href="${root}freelance/">Ways to work together</a>
+      <a class="pill-link" href="${root}contact/">Say hello</a>
+    </div>
+    <p class="scene-hint" aria-hidden="true">tap the sky to release a lantern</p>
   </div>
 </section>`;
 }
