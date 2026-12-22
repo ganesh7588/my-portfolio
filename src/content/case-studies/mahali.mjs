@@ -8,15 +8,15 @@ export default {
   order: 2,
   card: {
     title: "A market entry with four weeks on the clock",
-    line: "Shipped on Android and iOS inside the one-month window, as one configurable product rather than a regional fork.",
+    line: "Shipped on Android and iOS inside the one-month window, as one flexible product rather than a regional fork.",
     tags: ["Retail banking", "Design system", "Brand from zero"],
   },
   heroTitle: ["Four people, 2,000 screens, and a market that had ", "never heard of us."],
-  dek: "Mahali needed its entry product for a new market on Android and iOS, on a one-month deadline, as one global solution rather than a regional fork. No brand, no design system, no customers we had met. This is how the month was run, and the six problems we hit along the way.",
+  dek: "A bank was stepping into a new market and needed its app on Android and iOS in one month. No brand yet, no design system, and no customers we'd ever met. Here's how four of us pulled it off, and the six moments it nearly went wrong.",
   domain: "Retail banking · Southern Africa",
   cover: { src: "img/mahali/cover.png", alt: "Mahali banking app screens: account overview, country selection, transfers, loan calculator and card management" },
   facts: [
-    ["My role", "Design Lead: direction, cadence, stakeholders"],
+    ["My role", "Design Lead: direction, rhythm, stakeholders"],
     ["Team", "2 UI designers, 1 UX researcher, me"],
     ["Timeline", "4 weeks, end to end"],
     ["Platforms", "Android · iOS, one shared system"],
@@ -24,10 +24,10 @@ export default {
   metrics: [
     { num: "2,000+", label: "screens designed, reviewed and frozen across four weekly cycles", source: "Project files" },
     { num: "4", label: "research → design → freeze cycles, run in parallel rather than in sequence", source: "Delivery plan" },
-    { num: "2", label: "platforms shipped from one token and component foundation", source: "Design system" },
+    { num: "2", label: "platforms shipped from one shared set of building blocks", source: "Design system" },
   ],
   brief: {
-    lede: "The month worked because of operating decisions made in week one, not because of any single screen.",
+    lede: "The month didn't work because of one brilliant screen. It worked because of three calls we made in the first week.",
     situation: "Mahali's entry into a new regional market, and the top priority on its roadmap.",
     constraint: "Launch in one month, and launch as one global solution rather than a patchwork of regional fixes. Those two demands pull against each other.",
     mandate: "Own all of it: set direction, build a working rhythm for four people, keep stakeholder input from derailing the schedule, and still ship something customers in an unfamiliar market would trust.",
@@ -71,7 +71,7 @@ export default {
           cards: [
             { n: "01", title: "Four countries behaved like four different banks", body: "Feature sets, billers, payment rails and compliance rules differed sharply. One market needed dual-currency handling, another had FX accounts that could not trade FX, a third required live cost display." },
             { n: "02", title: "Engagement died after the transaction", body: "Login frequency dropped sharply: customers paid once and disappeared for weeks. Stakeholders blamed a thin biller ecosystem and a dull landing screen, which made the home dashboard the battleground." },
-            { n: "03", title: "Branches were absorbing what the app could not do", body: "Confirmation letters, proof-of-payment documents and beneficiary changes all went through branch staff by hand. Moving these into self-service became the backbone of the new information architecture." },
+            { n: "03", title: "Branches were absorbing what the app could not do", body: "Confirmation letters, proof-of-payment documents and beneficiary changes all went through branch staff by hand. Moving these into self-service became the backbone of the new structure." },
           ],
         },
         { type: "tags", label: "Methods", tags: ["User interviews", "Group interviews", "Stakeholder interviews", "Interview synthesis", "Usability testing"] },
@@ -82,11 +82,11 @@ export default {
       id: "definition",
       phase: "Definition",
       when: "Week 1 onward",
-      title: "Fork per market, or configure one product?",
+      title: "Four markets: four apps, or one?",
       challenge: "The market differences were real, and every stakeholder had a reasonable regional request. Each fix on its own made sense. Together they would have turned the product into four apps that shared a logo.",
       moves: [
         "Put the findings from all four markets side by side on one synthesis canvas. It showed the differences were settings (billers, currencies, disclosure rules), not different products.",
-        "Built the information architecture around self-service: everything branches were doing by hand became a place in the app.",
+        "Built the structure around self-service: everything branches were doing by hand became a place in the app.",
         "Sorted every one-off request against one global design direction before it reached a designer.",
       ],
       decision: {
@@ -97,9 +97,9 @@ export default {
         cost: "Saying yes took longer. Several stakeholders waited days for an answer a quick local fix would have given them in an hour.",
       },
       evidence: [
-        { type: "figure", src: "img/mahali/synthesis.png", constrained: true, alt: "Research synthesis artefact mapping findings across the four markets", caption: "The synthesis artefact that settled the fork-versus-configure argument. Laid out side by side, the market differences turned out to be settings, not separate products." },
+        { type: "figure", src: "img/mahali/synthesis.png", constrained: true, alt: "Research synthesis artefact mapping findings across the four markets", caption: "The synthesis artefact that settled the four-apps-or-one argument. Laid out side by side, the market differences turned out to be settings, not separate products." },
       ],
-      unlocked: "A new market became a configuration task, not a rebuild. That is the reason the same design could serve the markets that came after.",
+      unlocked: "A new market became a matter of changing settings, not a rebuild. That is the reason the same design could serve the markets that came after.",
     },
     {
       id: "system",
@@ -108,7 +108,7 @@ export default {
       title: "Consistency at 2,000 screens cannot be checked in review",
       challenge: "With two UI designers and thousands of screens, drawing each screen was the easy part. Keeping them consistent was the hard part, and no review meeting can catch drift at that volume.",
       moves: [
-        "Built foundations before modules: a brand identity from the moodboard work, then tokens and components every screen drew from.",
+        "Built foundations before sections: a brand identity from the moodboard work, then shared building blocks every screen drew from.",
         "Specified motion inside the system, so transitions behaved the same on Android and iOS instead of being improvised per screen.",
         "Specified every state of the core transfer flow, failures included, before any visual polish.",
       ],
@@ -117,11 +117,11 @@ export default {
         {
           type: "figpair",
           items: [
-            { src: "img/mahali/brand-states.png", alt: "Screen states rendered in the new brand identity", caption: "The brand applied as tokens rather than a style guide. Colour, type and spacing reached the screens as variables." },
+            { src: "img/mahali/brand-states.png", alt: "Screen states rendered in the new brand identity", caption: "The brand applied as shared settings rather than a style guide. Colour, type and spacing reached the screens as variables." },
             { src: "img/mahali/motion-spec.png", alt: "Motion specification for key interface transitions", caption: "Motion specified once in the system, so the same transition behaves the same on both platforms." },
           ],
         },
-        { type: "compare", before: "img/mahali/home-light.png", after: "img/mahali/home-dark.png", beforeLabel: "Light", afterLabel: "Dark", alt: "The Mahali account home screen in light and dark themes", caption: "Drag to compare. A complete dark theme made by changing token values, not by redesigning screens: same components, same layout, different values." },
+        { type: "compare", before: "img/mahali/home-light.png", after: "img/mahali/home-dark.png", beforeLabel: "Light", afterLabel: "Dark", alt: "The Mahali account home screen in light and dark themes", caption: "Drag to compare. A complete dark theme made by changing a few shared values, not by redesigning screens: same components, same layout, different values." },
       ],
       unlocked: "Review time went on decisions, not on spotting mismatched buttons. Volume stopped being the risk.",
     },
@@ -156,7 +156,7 @@ export default {
         "Fixed the core flows on that evidence and focused the last days on the transfer and home journeys.",
         "Handed over a system, not a set of screens, so later markets and themes could build on it.",
       ],
-      unlocked: "The product shipped on Android and iOS inside the one-month window, as one configurable solution.",
+      unlocked: "The product shipped on Android and iOS inside the one-month window, as one flexible product.",
     },
   ],
   team: {
@@ -165,7 +165,7 @@ export default {
     topology: [
       { who: "UI designer × 2", what: "Each owned whole flows end to end, not scattered screens, so they built judgement and pace." },
       { who: "UX researcher", what: "Ran a weekly interview cycle. Findings landed directly in the designers' files." },
-      { who: "Me", what: "Direction, cadence, the system's foundations, and the single point of contact for every stakeholder." },
+      { who: "Me", what: "Direction, rhythm, the system's foundations, and the single point of contact for every stakeholder." },
     ],
     testimonial: {
       quote: "Ganesh creates clarity where there is ambiguity. He challenges the team to think deeper, keeps everyone aligned to the customer problem, and never asks for a standard solution when a better one is possible.",
@@ -175,7 +175,7 @@ export default {
   },
   outcomes: {
     measured: [
-      { title: "Delivered on the deadline", body: "Shipped on Android and iOS inside the one-month window, as one configurable solution rather than a regional one-off.", source: "Release" },
+      { title: "Delivered on the deadline", body: "Shipped on Android and iOS inside the one-month window, as one flexible product rather than a regional one-off.", source: "Release" },
       { title: "Validated before launch", body: "Usability testing with actual Mahali customers. The core flows were fixed on that evidence before release.", source: "Test sessions, week 4" },
       { title: "Foundations that outlived the project", body: "The design system and brand identity became the base for later markets and themes, including a full dark theme made without redesigning screens.", source: "Design system" },
     ],
@@ -185,7 +185,7 @@ export default {
     },
   },
   reflection: [
-    { b: "Freeze earlier than feels comfortable.", rest: "The first freeze came after a week of open feedback, and that one week caused more rework than the next three combined. I now lock the cadence on day one." },
+    { b: "Freeze earlier than feels comfortable.", rest: "The first freeze came after a week of open feedback, and that one week caused more rework than the next three combined. I now lock the rhythm on day one." },
     { b: "Protect the researcher's synthesis time.", rest: "Running interviews and synthesis in the same weekly cycle stretched one person too thin. Next time I would pair a designer with them on synthesis day." },
     { b: "Align stakeholders before asking the team to execute.", rest: "The biggest delays were not design problems. Different stakeholders assumed they were solving the same problem when they were not. A few hours on shared success criteria in week one would have saved days." },
   ],

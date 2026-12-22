@@ -5,12 +5,12 @@ import { esc, join } from "./layout.mjs";
 
 export function decision(d, n) {
   return `<article class="decision">
-  <div class="decision-head"><span class="card-n">Decision ${esc(n)}</span><h3>${esc(d.title)}</h3></div>
+  <div class="decision-head"><span class="card-n sticker">A fork in the road · ${esc(n)}</span><h3>${esc(d.title)}</h3></div>
   <div class="decision-grid">
-    <div class="decision-cell"><p class="eyebrow">The tension</p><p>${esc(d.tension)}</p></div>
-    <div class="decision-cell"><p class="eyebrow">Options on the table</p><p>${esc(d.options)}</p></div>
-    <div class="decision-cell decision-cell--choice"><p class="eyebrow">What I chose, and why</p><p>${esc(d.choice)}</p></div>
-    <div class="decision-cell decision-cell--cost"><p class="eyebrow">What it cost</p><p>${esc(d.cost)}</p></div>
+    <div class="decision-cell"><p class="eyebrow">The pull</p><p>${esc(d.tension)}</p></div>
+    <div class="decision-cell"><p class="eyebrow">The paths</p><p>${esc(d.options)}</p></div>
+    <div class="decision-cell decision-cell--choice"><p class="eyebrow">The call, and why</p><p>${esc(d.choice)}</p></div>
+    <div class="decision-cell decision-cell--cost"><p class="eyebrow">The price</p><p>${esc(d.cost)}</p></div>
   </div>
 </article>`;
 }
@@ -189,3 +189,70 @@ export const featureSplit = (o) => `<div class="feature${o.flip ? " feature--fli
   </div>
   <div class="feature-visual reveal">${o.visual}</div>
 </div>`;
+
+// ---------------------------------------------------------------------------
+// Creative layer: hand-drawn doodles, marquee, sticky notes.
+// Doodles are decorative only (aria-hidden) and draw themselves in on reveal.
+
+const DOODLES = {
+  squiggle: `<svg viewBox="0 0 120 24" fill="none"><path d="M2 14c10-10 18 8 28 0s18-10 28 0 18 8 28 0 18-10 32-2" /></svg>`,
+  arrow: `<svg viewBox="0 0 80 60" fill="none"><path d="M6 8c22-4 48 6 56 34" /><path d="M50 36l12 8 6-14" /></svg>`,
+  arrowDown: `<svg viewBox="0 0 50 80" fill="none"><path d="M30 4c-20 14-22 38-6 64" /><path d="M14 58l10 12 10-12" /></svg>`,
+  star: `<svg viewBox="0 0 40 40" fill="none"><path d="M20 3l4 12 13 1-10 8 4 13-11-7-11 7 4-13-10-8 13-1z" /></svg>`,
+  spark: `<svg viewBox="0 0 40 40" fill="none"><path d="M20 2v12M20 26v12M2 20h12M26 20h12M8 8l6 6M26 26l6 6M32 8l-6 6M14 26l-6 6" /></svg>`,
+  loop: `<svg viewBox="0 0 90 40" fill="none"><path d="M4 30c16 0 26-24 40-24 10 0 10 18-2 18s-8-20 10-20c14 0 20 18 34 22" /></svg>`,
+  circle: `<svg viewBox="0 0 200 80" fill="none" preserveAspectRatio="none"><path d="M12 44C10 20 70 6 120 8s76 18 72 36-58 30-104 28S8 60 16 36" /></svg>`,
+  bulb: `<svg viewBox="0 0 40 40" fill="none"><path d="M14 28c0-6-6-8-6-15a12 12 0 0124 0c0 7-6 9-6 15z" /><path d="M15 33h10M17 37h6" /></svg>`,
+  compass: `<svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="16" /><path d="M26 14l-4 8-8 4 4-8z" /></svg>`,
+  scale: `<svg viewBox="0 0 40 40" fill="none"><path d="M20 6v28M10 34h20M6 12h28M6 12l-4 10h8zM34 12l-4 10h8z" /></svg>`,
+};
+
+export function doodle(name, cls = "") {
+  const svg = (DOODLES[name] || "").replace(/<(path|circle) /g, '<$1 pathLength="1" ');
+  return `<span class="doodle doodle--${name}${cls ? " " + cls : ""}" aria-hidden="true">${svg}</span>`;
+}
+
+export function marquee(items, { reverse = false } = {}) {
+  const row = items.map((t) => `<span>${esc(t)}</span><span class="mq-star">✦</span>`).join("");
+  return `<div class="marquee${reverse ? " marquee--rev" : ""}" aria-hidden="true"><div class="marquee-track">${row}${row}</div></div>`;
+}
+
+export function note(text, { cls = "", arrow = "" } = {}) {
+  return `<span class="note ${cls}" aria-hidden="true">${esc(text)}${arrow ? doodle(arrow, "note-arrow") : ""}</span>`;
+}
+
+// Animated quote showcase. Words fill in as the section scrolls through view;
+// accent phrases get a marker scrawl, a hand-drawn underline or a highlight.
+// Screen readers get the plain quote once; the animated copy is aria-hidden.
+export function quoteShowcase(t, { eyebrow = "Trusted quietly, by the teams I lead", trusted = [] } = {}) {
+  const accents = t.accents || [];
+  let segs = [{ text: t.quote }];
+  accents.forEach((a) => {
+    segs = segs.flatMap((s) => {
+      if (s.style || !s.text.includes(a.phrase)) return [s];
+      const [before, ...rest] = s.text.split(a.phrase);
+      return [{ text: before }, { text: a.phrase, style: a.style }, { text: rest.join(a.phrase) }];
+    });
+  });
+  const words = (txt) => txt.split(/(\s+)/).map((w) => (/^\s+$/.test(w) || !w ? w : `<span class="qw">${esc(w)}</span>`)).join("");
+  const under = `<svg class="qa-under" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 9c30-6 52 4 80-1s50-6 78 0 54 3 76-2 40-3 60 1" /></svg>`;
+  const body = segs.map((s) => {
+    if (!s.style) return words(s.text);
+    return `<span class="qa qa--${s.style}">${words(s.text)}${s.style === "under" ? under : ""}</span>`;
+  }).join("");
+  const initials = t.who.split(" ").map((n) => n[0]).join("").slice(0, 2);
+  const chips = trusted.map((x) => `<span class="trust-chip">${esc(x)}</span>`).join("");
+  return `<section class="quote-show" data-quote aria-labelledby="qs-h">
+  <div class="container">
+    <p class="eyebrow eyebrow--accent quote-eyebrow" id="qs-h">${esc(eyebrow)}</p>
+    <figure class="qs-figure">
+      <blockquote class="qs-quote">
+        <p class="visually-hidden">${esc(t.quote)}</p>
+        <p class="qs-text" aria-hidden="true"><span class="qs-mark">“</span>${body}<span class="qs-mark">”</span></p>
+      </blockquote>
+      <figcaption class="qs-cite"><span class="qs-avatar" aria-hidden="true">${esc(initials)}</span><span><strong>${esc(t.who)}</strong><span>${esc(t.what)}</span></span></figcaption>
+    </figure>
+  </div>
+  ${trusted.length ? `<div class="trust-row" aria-label="Teams I've designed for"><div class="trust-track">${chips}${chips.replace(/class="trust-chip"/g, 'class="trust-chip" aria-hidden="true"')}</div></div>` : ""}
+</section>`;
+}

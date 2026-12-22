@@ -29,42 +29,43 @@ export const nav = [
 ];
 
 export const hero = {
-  eyebrow: "Product Design Lead · banking, credit, insurance",
-  title: ["I lead design for financial products where ", "the hard part is everything around the screen."],
-  lede: "A bank's first credit card in a 12-week phase. A market entry shipped on two platforms in four weeks. An insurance ecosystem unified on one design system over two years. Each one was won or lost on decisions about scope, cadence, stakeholders and systems, and those are the decisions I lead.",
+  eyebrow: "Hi, I'm Ganesh, a product design lead",
+  title: ["I design the moments when people ", "trust you with their money."],
+  rotate: ["a bank's first credit card", "a brand-new market", "a home insurance check", "a selfie that proves who you are"],
+  lede: "Twelve years of banking, credit and insurance products, where one confusing screen costs real money and real trust. I bring the craft, and I keep the team, the deadline and the decisions moving.",
   proof: ["a small finance bank in India", "a retail bank in Southern Africa", "a US property insurer", "Winjit Technologies"],
 };
 
-// The three operating principles, each tied to the project that proved it.
+// How I like to work, each tied to the project where it earned its place.
 export const principles = [
   {
     n: "01",
-    title: "Decide weekly, and hold the decision",
-    body: "Deadlines are usually killed by open feedback loops, not hard problems. I run a fixed review where stakeholders are heard, and a freeze afterwards where decisions stay closed.",
-    tradeoff: "The cost: a better idea that arrives on Thursday waits for the next cycle.",
-    proof: { label: "Proved at Mahali", slug: "mahali-market-entry" },
+    title: "Make the call, then keep it",
+    body: "Endless feedback sinks more projects than hard problems do. So each week there's one review where everyone is heard, and after it the decisions stay made. The team gets to build on solid ground.",
+    tradeoff: "The catch: a brilliant idea that turns up on Thursday waits a week.",
+    proof: { label: "Seen at Mahali", slug: "mahali-market-entry" },
   },
   {
     n: "02",
-    title: "The system is what makes the volume possible",
-    body: "At three thousand screens, drawing each screen is the easy part and keeping them consistent is the hard part. Tokens and components come before modules, not alongside them.",
-    tradeoff: "The cost: the first weeks produce foundations instead of screens, and that is uncomfortable to defend.",
-    proof: { label: "Proved at Nivara", slug: "nivara-credit-card" },
+    title: "Build the kit before the castle",
+    body: "When a product runs to thousands of screens, drawing them is the easy bit. Keeping them consistent is the hard bit. So the shared building blocks come first.",
+    tradeoff: "The catch: the first weeks look quiet, and it takes some nerve to defend that.",
+    proof: { label: "Seen at Nivara", slug: "nivara-credit-card" },
   },
   {
     n: "03",
-    title: "Criteria beat opinions",
-    body: "Every significant decision is judged on the same five criteria (user evidence, business impact, technical feasibility, operational load, scalability) in front of the people it affects.",
-    tradeoff: "The cost: it is slower than deciding in the room, and it sometimes rules against the nicer design.",
-    proof: { label: "Proved at Aster360", slug: "aster360-lumora" },
+    title: "Let the evidence do the arguing",
+    body: "Big calls get weighed the same way every time: what people showed us, what the business needs, what can be built, what the team can run, and what still works at scale. Opinions get quieter.",
+    tradeoff: "The catch: it's slower than deciding in the room, and sometimes the prettier idea loses.",
+    proof: { label: "Seen at Aster360", slug: "aster360-lumora" },
   },
 ];
 
-// The situations I'm brought in for.
+// The moments teams call me in.
 export const situations = [
-  { n: "01", title: "Market entry under a hard deadline", body: "A product has to exist in a new market in weeks, on both platforms, with no brand and no system to build on.", slug: "mahali-market-entry", cta: "Mahali, four weeks" },
-  { n: "02", title: "A first-of-its-kind product in a regulated category", body: "The institution has never shipped this product before. Research has to set the strategy, and compliance is involved from week one.", slug: "nivara-credit-card", cta: "Nivara, first credit card" },
-  { n: "03", title: "An ecosystem that outgrew its foundations", body: "Several products, several platforms, no shared language. Every new feature pays the inconsistency cost twice: once in design, once in build.", slug: "aster360-lumora", cta: "Aster360, two years" },
+  { n: "01", title: "A new market needs a product, fast", body: "Four weeks, two platforms, no brand yet and no design system to lean on.", slug: "mahali-market-entry", cta: "Mahali · four weeks" },
+  { n: "02", title: "A bank builds something it never has", body: "A first product in a regulated space, where research steers and compliance sits at the table from day one.", slug: "nivara-credit-card", cta: "Nivara · a first credit card" },
+  { n: "03", title: "A product family stops feeling like a family", body: "Six products, three platforms and no shared language, so every new feature costs twice.", slug: "aster360-lumora", cta: "Aster360 · two years" },
 ];
 
 export const testimonials = [
@@ -72,25 +73,38 @@ export const testimonials = [
     quote: "Ganesh creates clarity where there is ambiguity. He challenges the team to think deeper, keeps everyone aligned to the customer problem, and never asks for a standard solution when a better one is possible.",
     who: "Rohan Mehra",
     what: "VP, Digital Banking",
+    // Phrases drawn with an accent in the animated quote: a marker scrawl, a hand-drawn underline, a highlight.
+    accents: [
+      { phrase: "clarity", style: "scribble" },
+      { phrase: "the customer problem", style: "under" },
+      { phrase: "a better one is possible", style: "mark" },
+    ],
   },
 ];
 
 export const timeline = [
-  { when: "2019 — present", org: "Winjit Technologies", role: "Product Design Lead (UX Consultant)", body: "Design lead on client engagements in banking, credit, payments, identity and insurance. Owned research through to shipped system on Nivara, Mahali and Aster360, including design-system governance, delivery rhythm and day-to-day work with product and engineering. Product design on Winjit's own IdentitySense and AuthSense platforms." },
-  { when: "2017 — 2019", org: "DIFADBIZ", role: "UX Designer", body: "Product and platform work across B2B and consumer web, with a growing share of research and information architecture." },
-  { when: "2016 — 2018", org: "Digiperfect", role: "UX Designer", body: "End-to-end interface design for web and mobile products, working directly with founders and small delivery teams." },
-  { when: "2014 — 2016", org: "Vajrakaya", role: "Junior UX Designer", body: "Where I started: interaction design, prototyping, and my first real experience of designing within constraints set by someone else." },
+  { when: "2019 — now", org: "Winjit Technologies", role: "Product Design Lead", body: "Leading design for banks, lenders and insurers, from the first interview to the shipped product. The three case studies on this site happened here, along with Winjit's own identity and security products, IdentitySense and AuthSense." },
+  { when: "2017 — 2019", org: "DIFADBIZ", role: "UX Designer", body: "Business and consumer web products, and more and more of the research and structure behind them." },
+  { when: "2016 — 2018", org: "Digiperfect", role: "UX Designer", body: "Web and mobile products designed end to end, side by side with founders and small teams." },
+  { when: "2014 — 2016", org: "Vajrakaya", role: "Junior UX Designer", body: "Where it started: interaction design, prototyping, and learning to design within someone else's constraints." },
 ];
 
 export const capabilities = [
-  { group: "Leadership", items: ["Design direction", "Team cadence & rituals", "Stakeholder management", "Scrum facilitation", "Mentoring & critique", "Design operations"] },
-  { group: "Strategy & research", items: ["Field research", "Interview synthesis", "Competitive benchmarking", "Service design & blueprints", "Scope & roadmap shaping", "Workshop facilitation"] },
-  { group: "Systems & craft", items: ["Design systems & tokens", "Information architecture", "Interaction & motion", "Prototyping", "Accessibility (WCAG)", "White-label theming"] },
-  { group: "Domains", items: ["Retail & digital banking", "Credit cards", "Payments & UPI", "KYC & identity", "Property insurance", "Regulated & compliance-heavy products"] },
+  { group: "Leading", items: ["Setting direction", "Team rhythm & rituals", "Bringing stakeholders along", "Running sprints", "Mentoring & crits", "Healthy design ops"] },
+  { group: "Listening", items: ["Field research", "Turning interviews into insight", "Studying the competition", "Service blueprints", "Shaping what goes first", "Running workshops"] },
+  { group: "Making", items: ["Design systems", "Information architecture", "Interaction & motion", "Prototyping", "Accessible design", "White-label theming"] },
+  { group: "Worlds I know", items: ["Everyday banking", "Credit cards", "Payments & UPI", "Identity & KYC", "Home insurance", "Anything regulated"] },
 ];
 
 export const aboutBio = [
-  "I'm a product design lead with more than a decade of experience in banking, credit, payments, identity and insurance. Most of my work happens where the design problem is tangled up with a delivery problem: a deadline that does not move, a regulator in the room, five audiences sharing one workflow, or thousands of screens that must stay consistent.",
-  "I've learned that this kind of product is rarely made or broken by a single screen. It depends on the decisions around the screen: what goes into Phase 1, when feedback closes, which request becomes a pattern and which waits, and whether the system arrives before the volume. Those are the decisions I take ownership of.",
-  "I've been at Winjit Technologies since 2019, leading design on client engagements and on Winjit's own platforms. Before that I worked as a UX designer at DIFADBIZ, Digiperfect and Vajrakaya. I write about design leadership on Medium and take on a small number of independent engagements each year.",
+  "I'm Ganesh. For over a decade I've designed the products people use to borrow, pay, save, prove who they are and protect their homes. It's work where a confusing screen costs real money and real trust, so I care a lot about getting the small moments right.",
+  "The other half of my job happens away from the screen. A great product depends on choices like what makes the first release, when feedback stops, and whether the building blocks exist before the screens pile up. I enjoy owning those calls, and I like helping a team stay calm while we make them.",
+  "I've been at Winjit Technologies since 2019, leading design for clients and for Winjit's own products. Before that I designed at DIFADBIZ, Digiperfect and Vajrakaya. I write about design and leadership on Medium, and take on a few independent projects each year.",
+];
+
+// Small "currently" notes for the About page. Keep them true.
+export const currently = [
+  { label: "Leading", text: "Product design at Winjit Technologies" },
+  { label: "Writing", text: "Essays on design, speed and taste, on Medium" },
+  { label: "Open to", text: "A few independent projects each year" },
 ];
