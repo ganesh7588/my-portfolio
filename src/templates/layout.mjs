@@ -51,7 +51,7 @@ export function page({ path, title, description, body, section, ogImage }) {
 <link rel="icon" href="${r("assets/img/site/mark.svg")}" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..600&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&family=Inter:wght@400;500;600&family=Caveat:wght@500;700&family=Pixelify+Sans:wght@500;600&display=swap">
 <link rel="stylesheet" href="${r("assets/site.css")}">
 <script>
   (function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}document.documentElement.classList.add("js");})();
@@ -69,7 +69,7 @@ export function page({ path, title, description, body, section, ogImage }) {
     <nav aria-label="Primary"><ul class="nav-links">${navItems("nav-link")}</ul></nav>
     <div class="nav-actions">
       <button class="icon-btn theme-btn" type="button" aria-label="Switch colour theme">${icon.moon}${icon.sun}</button>
-      <a class="btn btn--primary btn--sm" href="${r("contact/")}">Start a conversation</a>
+      <a class="btn btn--primary btn--sm" href="${r("contact/")}">Say hello</a>
       <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">${icon.menu}</button>
     </div>
   </div>
@@ -124,15 +124,15 @@ ${body}
 }
 
 /** Shared CTA band at the bottom of most pages. */
-export function ctaBand(root, { eyebrow = "Work together", title = "If you're building a financial product at a scale your design team can't absorb yet, that's the conversation I'm best in.", body = profile.responseTime } = {}) {
+export function ctaBand(root, { eyebrow = "Let’s make something", title = "Building a money product that has to land? Let’s make it lovely together.", body = profile.responseTime } = {}) {
   return `<section class="section--band cta-band">
   <div class="container stack stack--lg">
     <p class="eyebrow">${esc(eyebrow)}</p>
     <h2 class="type-h" data-type><span class="visually-hidden">${esc(title)}</span><span class="type-ghost" aria-hidden="true">${esc(title)}</span><span class="type-live" aria-hidden="true"></span></h2>
     <p class="max-60">${esc(body)}</p>
     <div class="btn-row">
-      <a class="btn btn--primary" href="${root}contact/">Start a conversation</a>
-      <a class="btn btn--secondary" href="${root}freelance/">See how engagements work</a>
+      <a class="btn btn--primary" href="${root}contact/">Say hello</a>
+      <a class="btn btn--secondary" href="${root}freelance/">Ways to work together</a>
     </div>
   </div>
 </section>`;

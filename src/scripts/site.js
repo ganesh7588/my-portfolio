@@ -509,3 +509,122 @@
     render();
   });
 })();
+
+/* v3 creative layer: ink hero, rotating word, marker highlights, doodles,
+   pixel-dissolve image reveals and a grid-snapping pixel trail. */
+(function () {
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var fine = window.matchMedia("(pointer: fine)").matches;
+  var hasIO = "IntersectionObserver" in window;
+  var css = function (name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); };
+
+  // Light up marker highlights and draw doodles when they scroll into view.
+  var lit = document.querySelectorAll(".hl, .doodle");
+  var light = function (el) { el.classList.add(el.classList.contains("hl") ? "is-lit" : "is-drawn"); };
+  if (hasIO && !reduce) {
+    var lio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { light(e.target); lio.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -12% 0px" });
+    lit.forEach(function (el) { lio.observe(el); });
+  } else { lit.forEach(light); }
+
+  // Rotating word in the home hero.
+  var rot = document.querySelector("[data-rotate]");
+  if (rot && !reduce) {
+    var words = []; try { words = JSON.parse(rot.getAttribute("data-rotate")); } catch (e) {}
+    var w = rot.querySelector(".rotator-word"), i = 0;
+    if (w && words.length > 1) setInterval(function () {
+      w.classList.add("is-out");
+      setTimeout(function () {
+        i = (i + 1) % words.length; w.textContent = words[i];
+        w.classList.remove("is-out"); w.classList.add("is-in-start");
+        void w.offsetWidth; w.classList.remove("is-in-start");
+      }, 420);
+    }, 2800);
+  }
+
+  // Generative ink: soft colour blobs drifting behind the hero, leaning toward the pointer.
+  var ink = document.querySelector("[data-ink]");
+  if (ink && ink.getContext) {
+    var ctx = ink.getContext("2d"), W = 0, H = 0, px = .7, py = .3, tx = .7, ty = .3, t0 = performance.now(), running = true;
+    var cols = function () { return ["--tint-peach", "--tint-lilac", "--tint-mint", "--tint-butter", "--tint-sky"].map(css); };
+    var palette = cols();
+    var size = function () { var r = ink.getBoundingClientRect(); W = ink.width = Math.max(1, r.width / 3); H = ink.height = Math.max(1, r.height / 3); };
+    var blobs = [[.72, .28, .34, 0], [.88, .62, .3, 1.7], [.55, .7, .26, 3.1], [.2, .2, .22, 4.4], [.95, .15, .2, 5.6]];
+    var draw = function (now) {
+      var t = (now - t0) / 1000;
+      px += (tx - px) * .04; py += (ty - py) * .04;
+      ctx.clearRect(0, 0, W, H);
+      blobs.forEach(function (b, k) {
+        var x = (b[0] + Math.sin(t * .23 + b[3]) * .06 + (px - .5) * .12) * W;
+        var y = (b[1] + Math.cos(t * .19 + b[3]) * .08 + (py - .5) * .12) * H;
+        var r = b[2] * Math.max(W, H) * (1 + Math.sin(t * .4 + k) * .08);
+        var g = ctx.createRadialGradient(x, y, 0, x, y, r);
+        g.addColorStop(0, palette[k] || "#eee"); g.addColorStop(1, "transparent");
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.3); ctx.fill();
+      });
+      if (running && !reduce) requestAnimationFrame(draw);
+    };
+    size(); requestAnimationFrame(draw);
+    window.addEventListener("resize", function () { size(); if (reduce) requestAnimationFrame(draw); });
+    var mq = window.matchMedia("(prefers-color-scheme: dark)");
+    var repaint = function () { setTimeout(function () { palette = cols(); if (reduce) requestAnimationFrame(draw); }, 30); };
+    mq.addEventListener && mq.addEventListener("change", repaint);
+    document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("[data-theme-toggle], .theme-btn")) repaint(); });
+    var hero = ink.parentElement;
+    if (fine) hero.addEventListener("pointermove", function (e) { var r = hero.getBoundingClientRect(); tx = (e.clientX - r.left) / r.width; ty = (e.clientY - r.top) / r.height; });
+    if (hasIO) new IntersectionObserver(function (es) { var was = running; running = es[0].isIntersecting; if (running && !was && !reduce) requestAnimationFrame(draw); }).observe(hero);
+
+    // Pixel trail: squares that snap to a 14px grid and fade out in steps.
+    if (fine && !reduce) {
+      var last = 0, G = 14;
+      hero.addEventListener("pointermove", function (e) {
+        var now = performance.now(); if (now - last < 45) return; last = now;
+        if (e.target.closest && e.target.closest("a, button")) return;
+        var r = hero.getBoundingClientRect();
+        var p = document.createElement("span");
+        p.className = "pixel-dot";
+        p.style.left = Math.floor((e.clientX - r.left) / G) * G + "px";
+        p.style.top = Math.floor((e.clientY - r.top) / G) * G + "px";
+        p.style.background = Math.random() < .5 ? css("--flare") : css("--accent");
+        p.style.opacity = (.35 + Math.random() * .4).toFixed(2);
+        hero.appendChild(p);
+        setTimeout(function () { p.remove(); }, 900);
+      });
+    }
+  }
+
+  // Pixel-dissolve reveal for project imagery.
+  var media = document.querySelectorAll(".work-media, .cs-cover, .fig-media");
+  if (media.length && hasIO && !reduce) {
+    media.forEach(function (m) {
+      var c = document.createElement("canvas");
+      c.className = "pixel-veil"; c.setAttribute("aria-hidden", "true");
+      m.appendChild(c);
+    });
+    var pio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        pio.unobserve(e.target);
+        var c = e.target.querySelector(".pixel-veil"); if (!c) return;
+        var r = e.target.getBoundingClientRect(), S = 22;
+        var cw = Math.ceil(r.width / S), ch = Math.ceil(r.height / S);
+        c.width = cw; c.height = ch;
+        var x = c.getContext("2d"), cells = [];
+        var tint = getComputedStyle(e.target).backgroundColor;
+        x.fillStyle = tint && tint !== "rgba(0, 0, 0, 0)" ? tint : css("--surface-muted") || "#eee";
+        x.fillRect(0, 0, cw, ch);
+        for (var k = 0; k < cw * ch; k++) cells.push(k);
+        for (var j = cells.length - 1; j > 0; j--) { var q = Math.floor(Math.random() * (j + 1)); var tmp = cells[j]; cells[j] = cells[q]; cells[q] = tmp; }
+        var per = Math.ceil(cells.length / 14), n = 0;
+        var tick = function () {
+          for (var s = 0; s < per && n < cells.length; s++, n++) x.clearRect(cells[n] % cw, Math.floor(cells[n] / cw), 1, 1);
+          if (n < cells.length) setTimeout(tick, 45); else c.remove();
+        };
+        setTimeout(tick, 120);
+      });
+    }, { rootMargin: "0px 0px -15% 0px" });
+    media.forEach(function (m) { pio.observe(m); });
+  }
+})();

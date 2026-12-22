@@ -7,25 +7,25 @@ export default {
   card: {
     title: "An insurance ecosystem that had outgrown its own foundations",
     line: "One design system across six surfaces, and a guided property inspection rebuilt around the point where it was actually failing.",
-    tags: ["InsurTech", "Design system governance", "Service design"],
+    tags: ["InsurTech", "Design system care", "Service design"],
   },
   heroTitle: ["Five audiences, six surfaces, and ", "no shared foundation."],
-  dek: "Two years leading product design for the Aster360 insurance ecosystem and the Lumora property-inspection platform. The work covered design-system governance, workflow design, and the delivery rhythm that got research into shipped screens. The interesting part is not the system. It is that inspections were failing at the photograph, not at the form.",
+  dek: "Two years with an insurer whose products had grown apart, plus the home-inspection app that sits alongside them. The surprise? Inspections weren't failing at the form. They were failing at the photograph.",
   domain: "InsurTech · United States",
   cover: { src: "img/aster360/cover.png", alt: "Aster360 MY360 dashboards shown in light mode, dark mode and on mobile" },
   facts: [
-    ["My role", "Lead Product Designer + Scrum facilitation"],
+    ["My role", "Lead Product Designer, also keeping the team's daily rhythm"],
     ["Working with", "PMs, engineering leads, QA, inspection ops, customer success"],
     ["Timeline", "2 years, 2024–2026"],
-    ["Scope", "Design system · web · PWA · native"],
+    ["Scope", "Design system · web · web app · mobile"],
   ],
   metrics: [
     { num: "1", label: "design system replacing per-product pattern kits across the ecosystem", source: "Aster360 Design System" },
-    { num: "6", label: "surfaces on one foundation: Admin, Customer and Agent portals, ops tools, Lumora native and PWA", source: "System coverage" },
+    { num: "6", label: "surfaces on one foundation: Admin, Customer and Agent portals, ops tools, Lumora mobile and web apps", source: "System coverage" },
     { num: "5", label: "audiences in one inspection chain: homeowner, inspector, concierge, QA reviewer, operations", source: "Workflow mapping" },
   ],
   brief: {
-    lede: "My longest engagement, and the one where design leadership was mostly operating leadership.",
+    lede: "My longest project, and the one where leading design mostly meant keeping people moving.",
     situation: "A multi-platform insurance ecosystem that had grown faster than its design foundations, with property inspection running through several costly workflows.",
     constraint: "A roadmap-driven organisation, several teams shipping in parallel, and no central design system. Every inconsistency was paid for twice, once in design and once in build.",
     mandate: "Build a design foundation that scales, fix the inspection journey where it actually breaks, and make design decisions happen predictably across product, engineering, QA and operations.",
@@ -36,11 +36,11 @@ export default {
       phase: "Inheriting the ecosystem",
       when: "Start of engagement",
       title: "The same table, modal and form, solved three ways by three teams",
-      challenge: "Experiences were split across web, PWA and native, with inconsistent patterns and components. Every new feature meant extra design work and extra development effort.",
+      challenge: "Experiences were split across web, web app and mobile app, with inconsistent patterns and components. Every new feature meant extra design work and extra development effort.",
       moves: [
         "Audited every surface and listed the duplicated patterns, so the cost of inconsistency could be counted instead of argued about.",
         "Mapped who used which surface, and why, before proposing any structure.",
-        "Set up design QA and review rituals with engineering leads from the start.",
+        "Set up design quality checks and review rituals with engineering leads from the start.",
       ],
       unlocked: "A shared, evidence-based picture of the problem that both product and engineering agreed with. That was the basis for asking to invest in a system.",
     },
@@ -60,7 +60,7 @@ export default {
           type: "cards",
           label: "What the mapping showed",
           cards: [
-            { n: "01", title: "Inconsistency was paid for twice", body: "Without a central system every team solved the same UI problems again. Mixed patterns across web, PWA and native added design and development effort to every feature." },
+            { n: "01", title: "Inconsistency was paid for twice", body: "Without a central system every team solved the same UI problems again. Mixed patterns across web, web app and mobile app added design and development effort to every feature." },
             { n: "02", title: "Photo capture is where inspections fail", body: "Homeowners didn't know what an acceptable photo looked like, so submissions were rejected and redone. The real drop-off was the camera, not the form." },
             { n: "03", title: "Operations carried the overhead", body: "QA review and admin work were full of repeated actions and slow turnaround. The biggest efficiency gains were in internal tools, not the customer app." },
           ],
@@ -76,19 +76,19 @@ export default {
       challenge: "A design system needs months of foundation work before it saves anyone time. A roadmap-driven organisation measures progress in features shipped.",
       moves: [
         "Presented the system as a delivery investment, using the audit's duplicate count, not as a design preference.",
-        "Built the foundation layer first: colour tokens, typography, spacing, elevation, accessibility standards and a responsive grid.",
-        "Treated the system as a product, with ownership, documentation and governance, so it would hold as the organisation grew.",
+        "Built the foundation layer first: colours, type, spacing, accessibility rules and a layout grid.",
+        "Treated the system as a product, with ownership, documentation and care, so it would hold as the organisation grew.",
       ],
       decision: {
         title: "Build a centralised design system first",
         tension: "Fragmented patterns were slowing every feature. Fixing them meant slowing features for a while.",
-        options: "Keep patching per platform. Maintain separate kits per product. Or invest up front in one tokenised system and a shared component library.",
-        choice: "One Aster360 Design System covering the Admin, Customer and Agent portals, internal ops tools, and Lumora native and PWA.",
+        options: "Keep patching per platform. Maintain separate kits per product. Or invest up front in one shared system of building blocks.",
+        choice: "One Aster360 Design System covering the Admin, Customer and Agent portals, internal ops tools, and Lumora mobile and web apps.",
         cost: "Months of work with no visible feature. Defending that to a roadmap-driven organisation was the hardest part of the two years.",
       },
       evidence: [
         { type: "figure", src: "img/aster360/design-system.png", alt: "Aster360 Design System: colour, KPI cards, inputs, buttons, typography, toasts and illustrations", caption: "One library behind six surfaces. The real test of a system is whether a new feature can be built from it. After this, new work drew from the library instead of starting fresh." },
-        { type: "figure", src: "img/aster360/workflow-maps.png", alt: "MY360 agent dashboards in light mode, dark mode and on mobile", caption: "The agent dashboard on desktop, in dark mode and on mobile: one set of components and tokens, three contexts. Before the system, each of these was solved separately." },
+        { type: "figure", src: "img/aster360/workflow-maps.png", alt: "MY360 agent dashboards in light mode, dark mode and on mobile", caption: "The agent dashboard on desktop, in dark mode and on mobile: one set of building blocks, three contexts. Before the system, each of these was solved separately." },
         { type: "figure", src: "img/aster360/ai-capture.png", alt: "MY360 quoting flow: coverage options, a landlord policy form with map, payment and policy bound confirmation", caption: "Quoting and binding a policy in the agent portal, built entirely from the shared library: coverage cards, stepped forms, map input and confirmation states." },
         { type: "systemdemo" },
       ],
@@ -135,7 +135,7 @@ export default {
       challenge: "QA review and admin operations were slow and repetitive, but internal tools always lost the fight for design capacity against customer-facing work.",
       moves: [
         "Redesigned QA review to surface failed inspections faster.",
-        "Simplified admin work (inspection and user management, status tracking, escalation, audit trails) with information architecture built around the task, not the database.",
+        "Simplified admin work (inspection and user management, status tracking, escalation, audit trails) with structure built around the task, not the database.",
         "Kept the internal tools on the same design system, so the improvements cost less to build.",
       ],
       decision: {
@@ -154,9 +154,9 @@ export default {
       title: "Insight kept stalling between design and engineering",
       challenge: "With several teams shipping in parallel, good research and good designs still stalled at hand-off. Decisions had no set place to be made and no one owning them.",
       moves: [
-        "Ran daily stand-ups as Scrum facilitator, tracked design dependencies, removed blockers and kept sprint commitments realistic.",
+        "Ran daily stand-ups for the team, tracked design dependencies, removed blockers and kept sprint commitments realistic.",
         "Introduced a five-criteria decision framework: user evidence, business impact, technical feasibility, operational load, and scalability.",
-        "Owned design QA, led reviews and mentored the team.",
+        "Owned design quality checks, led reviews and mentored the team.",
       ],
       evidence: [
         { type: "quote", quote: "Once every call ran through one framework (user, business, feasibility, operations, scale) the debates got shorter and the alignment got real.", attribution: "My description of the decision framework that anchored every review" },
@@ -169,14 +169,14 @@ export default {
     body: "Two years in, what changed delivery was not a better component. It was that every decision had a place to be made, a record, and a person responsible for unblocking it.",
     topology: [
       { who: "Product managers", what: "Set priorities, weighed against the five criteria in every review." },
-      { who: "Engineering leads", what: "Joined design QA and system governance from the start." },
+      { who: "Engineering leads", what: "Joined design quality checks and design-system care from the start." },
       { who: "QA, inspection ops, customer success", what: "Users of the internal tools and the people closest to the failures." },
-      { who: "Me", what: "Design direction, system governance, Scrum facilitation, mentoring." },
+      { who: "Me", what: "Design direction, design-system care, the daily rhythm, mentoring." },
     ],
   },
   outcomes: {
     measured: [
-      { title: "One system across six surfaces", body: "Admin, Customer and Agent portals, internal ops tools, and Lumora native and PWA all use the same tokens and component library.", source: "Design system coverage" },
+      { title: "One system across six surfaces", body: "Admin, Customer and Agent portals, internal ops tools, and Lumora mobile and web apps all use the same shared building blocks.", source: "Design system coverage" },
       { title: "The capture failure fixed where it starts", body: "Guided, AI-assisted capture replaced help articles and static examples at the exact point where submissions were being rejected.", source: "Lumora inspection journey" },
       { title: "Internal workflows designed, not inherited", body: "QA review and admin operations rebuilt around the reviewer's actual task.", source: "Ops tooling" },
     ],
