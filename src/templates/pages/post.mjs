@@ -39,7 +39,7 @@ export function postPage(a, body, others) {
       </div>`
     : `<div class="post-layout"><div></div><div class="post-body prose-post">
         <p class="post-standfirst">${esc(a.note)}</p>
-        <p><a class="btn btn--secondary" href="${esc(a.url)}" rel="noopener">Read the full essay on Medium<span class="btn-arrow" aria-hidden="true">↗</span></a></p>
+        <p><a class="btn btn--secondary" href="${esc(a.url)}" rel="noopener">Read the full essay on Medium</a></p>
       </div></div>`;
 
   const body_ = `

@@ -185,7 +185,7 @@ export const featureSplit = (o) => `<div class="feature${o.flip ? " feature--fli
     <h2${o.id ? ` id="${esc(o.id)}"` : ""}>${esc(o.title)}</h2>
     <p class="lede">${esc(o.lede)}</p>
     <ul class="checklist checklist--quiet">${join(o.checks, (c) => `<li>${esc(c)}</li>`)}</ul>
-    ${o.cta ? `<a class="btn btn--secondary" href="${esc(o.cta.href)}">${esc(o.cta.label)}<span class="btn-arrow" aria-hidden="true">↗</span></a>` : ""}
+    ${o.cta ? `<a class="btn btn--secondary" href="${esc(o.cta.href)}">${esc(o.cta.label)}</a>` : ""}
   </div>
   <div class="feature-visual reveal">${o.visual}</div>
 </div>`;
